@@ -1,0 +1,87 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * lts_studio
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 00:00+0000\n"
+"PO-Revision-Date: 2026-12-02 00:00+0000\n"
+"Last-Translator: latus GmbH\n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: lts_studio
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__approved
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
+msgid "Approved"
+msgstr "Freigegeben"
+
+#. module: lts_studio
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__draft
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
+msgid "Draft"
+msgstr "Entwurf"
+
+#. module: lts_studio
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__in_review
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
+msgid "In Review"
+msgstr "In Prüfung"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_list_lts_studio
+msgid "Last Updated"
+msgstr "Zuletzt geändert"
+
+#. module: lts_studio
+#: model:ir.ui.menu,name:lts_studio.menu_lts_studio_root
+msgid "Latus Studio"
+msgstr "Latus Studio"
+
+#. module: lts_studio
+#: model:ir.model.fields,help:lts_studio.field_project_task__lts_studio_request
+msgid "Marks this task as a Latus Studio request."
+msgstr "Kennzeichnet diese Aufgabe als Latus-Studio-Anfrage."
+
+#. module: lts_studio
+#: model:ir.model.fields,field_description:lts_studio.field_project_task__lts_studio_state
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
+msgid "Request Status"
+msgstr "Anfragestatus"
+
+#. module: lts_studio
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__rejected
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+#. module: lts_studio
+#: model:ir.actions.act_window,name:lts_studio.action_lts_studio_request
+#: model:ir.ui.menu,name:lts_studio.menu_lts_studio_request
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_list_lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
+msgid "Requests"
+msgstr "Anfragen"
+
+#. module: lts_studio
+#: model:ir.model.fields,field_description:lts_studio.field_project_task__lts_studio_request
+msgid "Studio Request"
+msgstr "Studio-Anfrage"
+
+#. module: lts_studio
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__submitted
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
+msgid "Submitted"
+msgstr "Eingereicht"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_list_lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
+msgid "Title"
+msgstr "Titel"

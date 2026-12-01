@@ -190,8 +190,8 @@ Details in `PILOT.md`.
 - Testdaten auf Staging, als Test benannt: Projekt «TEST Latus Studio (Claude API-Test)» (id 1), Aufgaben id 3 (Anfrage) und
   id 4 (normale Aufgabe).
 - Nicht geprüft: Darstellung in der Weboberfläche (nur über API und Ansichtsdefinition geprüft).
-- Achtung: Ein neuer Build von `stage` auf Odoo.sh startet voraussichtlich wieder mit einer Kopie von `Prod`. Dann sind
-  Installation, Deutsch und Testdaten auf Staging wieder weg, solange `lts_studio` nicht auf `Prod` installiert ist.
+- Korrektur: Der nächste Build von `stage` (Push von `0867e74`) hat die Datenbank **nicht** zurückgesetzt. Odoo.sh hat
+  `lts_studio` dabei selbst auf die neue Version aktualisiert; Installation, Deutsch und Testdaten blieben erhalten.
 - `tools/odoo_sandbox.py`: Wartezeit auf 300 s erhöht, weil Modulinstallationen länger dauern.
 
 ## Portal-Kachel «Latus Studio» – 2026-12-02 (`lts_studio` 20.0.1.1.0)
@@ -213,3 +213,18 @@ Details in `PILOT.md`.
   nach `stage`).
 - Offen: Jedes Projekt mit der Firma als Kunde ist für Anfragen wählbar; falls das zu weit ist, später ein Kennzeichen am
   Projekt. Kein Chatter im Portal (folgt mit Issue 3).
+
+### Test der Portal-Kachel auf Staging – 2026-12-02
+
+- Nach dem Push von `0867e74` hat Odoo.sh `lts_studio` auf 20.0.1.1.0 aktualisiert.
+- Testdaten (als Test benannt): Firmen «TEST Kunde A/B (Claude Portal-Test)» (id 11, 13), Projekte id 2 und 3,
+  Portalbenutzer `claude.portal.test.a@example.com` und `…b@example.com` (Passwörter zufällig, nirgends gespeichert).
+- End-to-End-Test über HTTP als beide Portalbenutzer, 13 von 13 Prüfungen bestanden: Kachel auf `/my/home` mit Link,
+  `/my/studio` öffnet, Anlegen (Projekt der Firma, Status Entwurf, Beschreibung mit Zeilenumbruch), Weiterleitung zur Anfrage,
+  Einreichen (Eingereicht; im Chatter mit dem Portalbenutzer als Autor), B sieht die Anfrage von A nicht (Liste), erhält 404
+  für Detail und Einreichen; ohne Anmeldung Weiterleitung zum Login.
+- Im Browser angesehen (als A): Kachel als erste auf «My account», Seite wie der Prototyp, Handy-Ansicht ohne seitliches
+  Scrollen. Die Website ist nur auf Englisch, deshalb erscheinen die Texte englisch.
+- **Fehler gefunden:** Im leeren Formular fehlte das Textfeld «What should work better?»; QWeb lässt ein Element mit
+  `t-out` = `None` ganz weg. Kunden hätten keine Anfrage anlegen können (der HTTP-Test postete direkt und merkte es nicht).
+  Behoben in 20.0.1.1.1 (`or ''`), dazu Test `test_new_request_form_has_all_fields`. Noch nicht auf Staging geprüft.

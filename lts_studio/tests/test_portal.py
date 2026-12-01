@@ -48,6 +48,14 @@ class TestLtsStudioPortal(HttpCase):
         self.env.invalidate_all()
         self.assertEqual(self.request_b.lts_studio_state, 'draft')
 
+    def test_new_request_form_has_all_fields(self):
+        self.authenticate(self.user_a.login, self.user_a.login)
+        response = self.url_open('/my/studio/new')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('name="title"', response.text)
+        self.assertIn('<textarea', response.text)
+        self.assertIn('name="description"', response.text)
+
     def test_create_and_submit_request(self):
         self.authenticate(self.user_a.login, self.user_a.login)
         response = self.url_open('/my/studio/new', data={

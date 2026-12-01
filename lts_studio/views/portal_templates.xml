@@ -75,7 +75,7 @@
                                     <textarea id="lts_description" name="description" class="form-control" rows="6"
                                               maxlength="2000" required="required"
                                               placeholder="Describe the process and what should change."
-                                              t-out="form_values.get('description')"/>
+                                              t-out="form_values.get('description') or ''"/>
                                     <div class="form-text">
                                         Please do not enter passwords or other confidential data.
                                     </div>

@@ -146,3 +146,16 @@ Details in `PILOT.md`.
 - Offen (André): GitHub App nur für `latus-studio`, API-Schlüssel als Secret, Standard-Branch auf `stage`, Branch-Schutz
   für `Prod` und `stage`.
 - Nicht geprüft: Der Workflow ist noch nicht gelaufen; die YAML-Datei ist nicht maschinell validiert.
+
+## Zugriff auf die Sandbox-Datenbank – 2026-12-02
+
+- Staging der Sandbox: `https://gitlatus-latus-studio-stage-43105357.dev.odoo.com`, Odoo `20.0+e` (Enterprise), geprüft über
+  `/web/webclient/version_info`. Die URL enthält die Build-Nummer und kann sich bei neuen Builds ändern (`ODOO_URL` setzen).
+- `tools/odoo_sandbox.py`: Zugriff über die JSON-2-API. Schlüssel nur aus der Umgebungsvariablen `ODOO_MCP_KEY`, nie im Code.
+  Lesen ist Standard; Schreiben nur mit `--write`. André hat Lesen und Schreiben in der Sandbox erlaubt; Löschen vorher abstimmen.
+- Der API-Schlüssel wurde im Chat geteilt; André lässt ihn bewusst gültig (interne Sandbox). Er ist als
+  Benutzer-Umgebungsvariable `ODOO_MCP_KEY` auf Andrés Rechner gesetzt. Er gehört zum Benutzer `admin` (volle Rechte).
+- Das Odoo-Tools-Plugin unterstützt nur Odoo 10–19 und wird hier nicht verwendet.
+- Erste Prüfung (lesend): Datenbank praktisch leer. 64 Module installiert, als Apps nur `website` und `mail` (Discuss);
+  `portal` installiert, `project` und `l10n_ch` nicht. Firma «My Company» ohne Land, nur Sprache Englisch.
+  Für `lts_studio` reicht die Abhängigkeit `project`; Odoo installiert sie mit.

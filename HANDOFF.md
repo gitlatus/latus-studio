@@ -1,0 +1,95 @@
+# Übergabe – Latus Studio
+
+## Stand 2026-12-01
+
+- André möchte einen Prototyp von Latus Studio gemeinsam mit Codex und Claude entwickeln.
+- Dieser erste Stand ist ein lokaler, simulierter Portalablauf mit Browser-Speicherung. Er hat keine AI-, GitHub- oder Odoo-Anbindung.
+- Die fachliche Richtung basiert auf Joeps Vorschlag «Latus Studio» und dem Latus-Co-Build-Konzept. Die genaue Architektur und das Geschäftsmodell sind noch offen.
+- Demo-Anwendungsfall: Budgetverbrauch und zusätzlichen Projektaufwand früh erkennen.
+
+## Für die gemeinsame Prüfung
+
+1. Den Portalablauf aus Kundensicht durchgehen und prüfen, ob Anfragen und Zuständigkeiten klar sind.
+2. Mit André und Kyle die kleinste echte Integration definieren: Hosting und Odoo-Version, Testumgebung, AI-Zugang und Grenzen pro Kunde.
+3. Architektur für Rechte, Kundentrennung, Secrets, isolierte Agenten und Review vor dem Go-Live entwerfen. Den Unterschied zwischen Demo und realen Prüfungen beibehalten.
+4. Erst danach Anbindung und nötige Tests umsetzen; keine produktiven Daten verwenden.
+
+## Prüfungen
+
+- Noch keine echte Anbindung und kein Deployment. Die Browseroberfläche ist als lokaler Prototyp gedacht.
+
+## Prüfung durch Claude – 2026-12-01
+
+Nur gelesen und bewertet, keine Codeänderung. Kein Commit, Push oder Deployment.
+
+### Befund zum Prototyp
+
+- Der Demo-Charakter ist überall sauber gekennzeichnet (Banner, Status «· Demo», Hinweis «Latus wurde nicht benachrichtigt»). Das entspricht `AGENTS.md`.
+- Die Oberfläche rendert Kundentext mit `textContent`, es gibt also keine XSS-Lücke im aktuellen Stand.
+- Das Datenmodell kennt nur `id`, `title`, `description` und `status`. Es fehlen Mandant, Autor, Zeitstempel und Verlauf. Das ist für die Demo in Ordnung, muss aber der erste Punkt des echten Modells sein.
+- Der Status ist ein freier Text, der gleichzeitig Anzeige und Logik ist (`app.js:21` vergleicht den Anzeigetext). Für die echte Version braucht es feste Statuswerte mit getrennter Beschriftung.
+- `test-demo.cjs` lief zuerst nicht, weil kein Node.js installiert war. Nachtrag 2026-12-01: Node.js 26.14.0 (LTS) per winget installiert, `node test-demo.cjs` läuft erfolgreich durch (Exit-Code 0). Der Test deckt nur die Browserlogik mit nachgebildetem DOM ab, keine echte Browserdarstellung.
+- Das Repository hat noch keinen Commit, alle Dateien sind unversioniert.
+
+### Klicktest im Browser – 2026-12-01
+
+Lokal über `py -m http.server 8765 --bind 127.0.0.1` ausgeliefert und im Browser der Claude-App durchgeklickt (nur mit Demo-Text, Speicher vorher und nachher auf das Beispiel zurückgesetzt).
+
+- Geprüft und in Ordnung: Startzustand mit Beispielanfrage; «Neue Anfrage» öffnet das Formular und setzt den Fokus auf den Titel; leeres Formular wird vom Browser abgelehnt; Speichern legt die Anfrage oben in der Liste an und wählt sie aus; «Prüfung vormerken» setzt den Status, zeigt «Nur lokal vorgemerkt – Latus wurde nicht benachrichtigt.» und sperrt die Schaltfläche; nach dem Neuladen bleibt alles erhalten; «Beispieldaten zurücksetzen» stellt das Beispiel wieder her; keine Konsolenmeldungen.
+- Handy-Ansicht (375 px): einspaltig, kein waagrechtes Scrollen.
+- **Kleiner Darstellungsfehler:** Der Abstand oben und unten im Hauptbereich fehlt. `main` hat zugleich die Klasse `shell`, und `.shell{padding:0 28px}` überschreibt `main{padding:45px 0 80px}` (Klasse schlägt Elementselektor). Folge: «LATUS STUDIO · KONZEPTTEST» klebt direkt am Demo-Banner. **Behoben am 2026-12-01:** In `index.html` heissen die Selektoren jetzt `main.shell` (Desktop 45/80 px, Handy 30 px oben); die Seitenabstände von `.shell` bleiben. Im Browser nachgemessen: Desktop oben 45 px, unten 80 px, links 28 px; Handy oben 30 px, links 18 px, kein waagrechtes Scrollen.
+- Hinweis: Den Bestätigungsdialog beim Zurücksetzen habe ich per Skript bestätigt, nicht von Hand.
+
+### Leitlinien für alle Stufen
+
+1. **Mandant kommt nur vom Server.** Jede Abfrage wird serverseitig über die Kunden-ID aus der Sitzung gefiltert, nie über einen Wert aus dem Browser. Als zweite Sicherung Row-Level-Security in PostgreSQL.
+2. **Pro Kunde getrennt:** eigenes Git-Repository, eigene Odoo-Testumgebung, eigene Agentenläufe, eigenes Budget. Nichts wird zwischen Kunden geteilt, auch kein Arbeitsordner und kein Cache.
+3. **Der Agent hat nie Zugriff auf Produktion.** Keine produktiven Zugangsdaten in der Agentenumgebung, auch nicht lesend.
+4. **Der Agent schlägt vor, ein Mensch bei Latus entscheidet.** Der Agent darf einen Branch und einen Pull Request erstellen, aber nicht mergen und nicht deployen. Das wird technisch erzwungen (Branch-Schutz), nicht nur per Anweisung.
+5. **Kundentext ist Daten, keine Anweisung.** Was ein Kunde schreibt, kann den Agenten zu etwas verleiten wollen (Prompt Injection). Deshalb müssen die Grenzen in der Umgebung liegen (Netz, Rechte, Tokens) und nicht im Prompt.
+6. **Im Portal stehen nur echte Status.** Sobald etwas angebunden ist, kommen Status wie «Tests bestanden» oder «Review freigegeben» direkt aus Git/CI, nie aus einer Annahme.
+
+### Vorgeschlagene Stufen
+
+**Stufe 0 – Entscheidungen (ohne Code)**
+Hosting-Ort (Schweiz/EU), Zugang zu Claude (Anthropic API direkt oder über einen Cloud-Anbieter mit EU-Region), Datenschutz nach nDSG/DSGVO inklusive Auftragsverarbeitungsvertrag, Odoo-Version und Art der Testumgebung (Odoo.sh-Staging oder eigene Docker-Instanzen). Ergebnis: eine kurze Architekturentscheidung in diesem Repository.
+
+**Stufe 1 – Portal mit Login, Rollen und Kundentrennung (noch ohne AI)**
+- Kleiner Server mit PostgreSQL. Tabellen: Kunde, Benutzer, Anfrage, Ereignis (Verlauf, nur anfügen, nie ändern).
+- Rollen, die wir heute wirklich brauchen: *Kunde* (eigene Anfragen sehen und erstellen), *Latus* (alle Kunden sehen, Status setzen, freigeben). Feinere Rollen erst bei echtem Bedarf.
+- Login über einen bestehenden Anbieter (z. B. Microsoft/Google OIDC oder Magic Link), MFA für Latus-Konten.
+- Status als feste Zustände; nur die Rolle *Latus* darf auf «freigegeben» setzen.
+- Erste automatische Tests: Ein Kunde darf Anfragen eines anderen Kunden weder sehen noch ändern.
+
+**Stufe 2 – Claude über den Server, nur Text**
+- Claude hilft beim Klären der Anfrage und schreibt einen Spezifikationsentwurf. Keine Werkzeuge, kein Code, kein Zugriff auf Systeme.
+- API-Schlüssel nur auf dem Server; Kosten- und Anfragelimit pro Kunde; Ausgaben sind als AI-Entwurf gekennzeichnet und werden von Latus bestätigt.
+- Klären, welche Daten an Anthropic gehen und wie lange sie dort bleiben.
+
+**Stufe 3 – Isolierte Agentenumgebung mit Odoo-Testumgebung (Pilot mit einem Kunden)**
+- Pro Auftrag ein frischer Container, der nach dem Lauf gelöscht wird. Begrenzte Laufzeit, CPU und Kosten.
+- Netz nur auf eine Liste erlaubter Ziele: Claude-API, das Git-Repository dieses Kunden, die Odoo-Testinstanz dieses Kunden.
+- Kurzlebige Tokens, die nur für dieses eine Repository gelten (z. B. GitHub App pro Kunde), nur Branch-Push und Pull Request.
+- Odoo-Tests laufen im Container gegen eine Wegwerf-Datenbank. Die Testumgebung des Kunden enthält nur Demo- oder anonymisierte Daten, keine unveränderte Produktionskopie.
+- Für erzeugte Odoo-Module gelten die Latus-Konventionen (`lts_`-Präfix, Versionierung, `de.po`). Diese Regeln bekommt der Agent in seiner Umgebung mit. Für das Portal selbst gelten sie weiterhin nicht.
+
+**Stufe 4 – Freigabe durch Latus und Go-Live**
+- Pull Request braucht die Freigabe einer namentlich bekannten Person bei Latus (CODEOWNERS plus Branch-Schutz).
+- Danach prüft der Kunde in der Testumgebung (Abnahme). Erst dann installiert Latus manuell in Produktion.
+- Im Verlauf steht, wer welchen Commit wann freigegeben hat.
+
+### Offene Fragen
+
+1. Wo soll das Portal laufen (eigener Server, Cloud-Anbieter, Schweiz oder EU)?
+2. Über welchen Weg nutzen wir Claude, und ist eine Verarbeitung ausserhalb der Schweiz für unsere Kunden vertraglich zulässig?
+3. Welche Odoo-Version und welche Testumgebung hat der Pilotkunde? Odoo.sh oder eigene Instanzen?
+4. Gibt es pro Kunde bereits ein eigenes Git-Repository, oder liegen mehrere Kunden in einem Repository (wie `latus`)? Für saubere Trennung empfehle ich ein Repository pro Kunde.
+5. Woher kommen die Daten der Testumgebung: Demo-Daten, anonymisierte Kopie oder Produktionskopie? Wer ist für die Anonymisierung verantwortlich?
+6. Wer bei Latus darf freigeben? Reicht eine Person, oder wollen wir für bestimmte Änderungen eine zweite?
+7. Wer trägt die Kosten der Agentenläufe, und welches Monatslimit pro Kunde ist sinnvoll?
+8. Soll der Kunde den generierten Code sehen, oder nur Ergebnis und Testumgebung?
+9. Wie lange bewahren wir Anfragen, AI-Verläufe und Agentenprotokolle auf?
+
+### Nächster sinnvoller Schritt
+
+Fragen 1 bis 4 mit André und Kyle klären und als Architekturentscheidung festhalten. Danach Stufe 1 umsetzen.

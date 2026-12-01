@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="portal_breadcrumbs_lts_studio" name="Portal breadcrumbs: Latus Studio"
+              inherit_id="portal.portal_breadcrumbs" priority="50">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'lts_studio'" class="breadcrumb-item active">Latus Studio</li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_studio" name="Latus Studio">
+        <t t-call="portal.portal_layout">
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mt-3 mb-4">
+                <div>
+                    <p class="text-uppercase small fw-bold text-primary mb-1">Latus Studio</p>
+                    <h1 class="h2 mb-1">What would you like to improve?</h1>
+                    <p class="text-muted mb-0">
+                        Describe your process. Latus reviews your idea with you and takes care of the implementation.
+                    </p>
+                </div>
+                <a href="/my/studio/new" class="btn btn-primary">New request</a>
+            </div>
+
+            <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h2 class="h5 mb-0">Your requests</h2>
+                                <small class="text-muted"><t t-out="len(lts_requests)"/></small>
+                            </div>
+                            <p t-if="not lts_requests" class="text-muted small mb-0">No requests yet.</p>
+                            <div class="list-group">
+                                <t t-foreach="lts_requests" t-as="lts_request">
+                                    <t t-set="lts_item_class" t-value="'list-group-item list-group-item-action'"/>
+                                    <t t-if="lts_request == lts_selected and not show_form"
+                                       t-set="lts_item_class" t-value="lts_item_class + ' active'"/>
+                                    <a t-attf-href="/my/studio/#{lts_request.id}" t-att-class="lts_item_class">
+                                        <div class="fw-bold" t-out="lts_request.name"/>
+                                        <small t-field="lts_request.lts_studio_state"/>
+                                    </a>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div t-if="show_form" class="card mt-3">
+                        <div class="card-body">
+                            <h2 class="h5 mb-3">New request</h2>
+                            <div t-if="not lts_projects" class="alert alert-warning mb-0" role="alert">
+                                No project is set up for your company yet. Please contact Latus.
+                            </div>
+                            <form t-else="" action="/my/studio/new" method="post">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <div t-if="len(lts_projects) &gt; 1" class="mb-3">
+                                    <label class="form-label" for="lts_project_id">Project</label>
+                                    <select id="lts_project_id" name="project_id" class="form-select"
+                                            required="required">
+                                        <option t-foreach="lts_projects" t-as="lts_project"
+                                                t-att-value="lts_project.id"
+                                                t-att-selected="str(lts_project.id) == form_values.get('project_id')"
+                                                t-out="lts_project.name"/>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="lts_title">Short title</label>
+                                    <input id="lts_title" name="title" class="form-control" maxlength="100"
+                                           required="required" placeholder="e.g. Keep an eye on the project budget"
+                                           t-att-value="form_values.get('title')"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="lts_description">What should work better?</label>
+                                    <textarea id="lts_description" name="description" class="form-control" rows="6"
+                                              maxlength="2000" required="required"
+                                              placeholder="Describe the process and what should change."
+                                              t-out="form_values.get('description')"/>
+                                    <div class="form-text">
+                                        Please do not enter passwords or other confidential data.
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save</button>
+                                <a href="/my/studio" class="btn btn-link">Cancel</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <p t-if="not lts_selected" class="text-muted mb-0">
+                                Select a request or create a new one.
+                            </p>
+                            <t t-else="">
+                                <div class="d-flex justify-content-between align-items-start gap-3">
+                                    <div>
+                                        <p class="text-uppercase small fw-bold text-primary mb-1">Your request</p>
+                                        <h2 class="h4 mb-1" t-out="lts_selected.name"/>
+                                        <small class="text-muted" t-out="lts_selected.project_id.name"/>
+                                    </div>
+                                    <span class="badge rounded-pill text-bg-light border"
+                                          t-field="lts_selected.lts_studio_state"/>
+                                </div>
+                                <div class="mt-3 text-muted" t-field="lts_selected.description"/>
+                                <hr/>
+                                <h3 class="h6">How it continues</h3>
+                                <div class="row g-2 mt-1">
+                                    <div class="col-md-4">
+                                        <div class="bg-light rounded p-3 h-100">
+                                            <small class="fw-bold text-primary">01 · TOGETHER</small>
+                                            <div class="fw-bold mt-1">Clarify the need</div>
+                                            <small class="text-muted">
+                                                Latus checks goal, scope and the Odoo standard.
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="bg-light rounded p-3 h-100">
+                                            <small class="fw-bold text-primary">02 · LATUS</small>
+                                            <div class="fw-bold mt-1">Prepare the change</div>
+                                            <small class="text-muted">
+                                                Latus prepares the implementation, possibly with AI support.
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="bg-light rounded p-3 h-100">
+                                            <small class="fw-bold text-primary">03 · LATUS</small>
+                                            <div class="fw-bold mt-1">Review and decide</div>
+                                            <small class="text-muted">
+                                                Latus reviews the implementation before go-live.
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <form t-if="lts_selected.lts_studio_state == 'draft'"
+                                          t-attf-action="/my/studio/#{lts_selected.id}/submit" method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <button type="submit" class="btn btn-outline-primary">Submit for review</button>
+                                    </form>
+                                    <p t-elif="lts_selected.lts_studio_state in ('submitted', 'in_review')"
+                                       class="text-success small mb-0">
+                                        Latus has received your request and will get back to you.
+                                    </p>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

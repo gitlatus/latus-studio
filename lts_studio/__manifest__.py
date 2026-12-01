@@ -1,14 +1,16 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Latus Studio',
-    'summary': 'Customer requests for Odoo improvements as project tasks',
+    'summary': 'Customer requests for Odoo improvements as project tasks, with a portal card',
     'author': 'latus GmbH',
     'website': 'https://www.latus.ch',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'category': 'Services/Project',
     'depends': ['project'],
     'data': [
+        'data/portal_entry_data.xml',
         'views/project_task_views.xml',
+        'views/portal_templates.xml',
         'views/lts_studio_menus.xml',
     ],
     'installable': True,

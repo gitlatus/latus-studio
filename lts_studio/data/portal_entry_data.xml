@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="portal_entry_lts_studio" model="portal.entry">
+        <field name="name">Latus Studio</field>
+        <field name="description">Describe Odoo improvements and follow your requests</field>
+        <field name="url">/my/studio</field>
+        <field name="image" type="bytes" file="lts_studio/static/src/img/studio.svg"/>
+        <field name="is_config_card" eval="True"/>
+        <field name="category">service_category</field>
+        <field name="sequence" eval="80"/>
+    </record>
+
+</odoo>

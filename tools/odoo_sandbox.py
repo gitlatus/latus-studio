@@ -29,7 +29,8 @@ READ_METHODS = {'search_read', 'search_count', 'read', 'fields_get'}
 def post(url, payload, headers):
     request = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method='POST')
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        # Module installs can take minutes.
+        with urllib.request.urlopen(request, timeout=300) as response:
             return json.load(response)
     except urllib.error.HTTPError as error:
         body = error.read().decode(errors='replace')

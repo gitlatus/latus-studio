@@ -17,16 +17,65 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "01 · TOGETHER"
+msgstr "01 · GEMEINSAM"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "02 · LATUS"
+msgstr "02 · LATUS"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "03 · LATUS"
+msgstr "03 · LATUS"
+
+#. module: lts_studio
 #: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__approved
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
 msgid "Approved"
 msgstr "Freigegeben"
 
 #. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Clarify the need"
+msgstr "Bedarf klären"
+
+#. module: lts_studio
+#: model:portal.entry,description:lts_studio.portal_entry_lts_studio
+msgid "Describe Odoo improvements and follow your requests"
+msgstr "Odoo-Verbesserungen beschreiben und Anfragen verfolgen"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Describe the process and what should change."
+msgstr "Beschreiben Sie den Ablauf und was sich ändern soll."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid ""
+"Describe your process. Latus reviews your idea with you and takes care of "
+"the implementation."
+msgstr ""
+"Beschreiben Sie Ihren Prozess. Latus prüft Ihre Idee mit Ihnen und "
+"kümmert sich um die Umsetzung."
+
+#. module: lts_studio
 #: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__draft
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
 msgid "Draft"
 msgstr "Entwurf"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "How it continues"
+msgstr "So geht es weiter"
 
 #. module: lts_studio
 #: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__in_review
@@ -40,7 +89,30 @@ msgid "Last Updated"
 msgstr "Zuletzt geändert"
 
 #. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Latus checks goal, scope and the Odoo standard."
+msgstr "Latus prüft Ziel, Rahmen und den Odoo-Standard."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Latus has received your request and will get back to you."
+msgstr "Latus hat Ihre Anfrage erhalten und meldet sich bei Ihnen."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Latus prepares the implementation, possibly with AI support."
+msgstr "Latus bereitet die Umsetzung vor, gegebenenfalls mit Unterstützung durch AI."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Latus reviews the implementation before go-live."
+msgstr "Latus prüft die Umsetzung vor dem Go-Live."
+
+#. module: lts_studio
 #: model:ir.ui.menu,name:lts_studio.menu_lts_studio_root
+#: model:portal.entry,name:lts_studio.portal_entry_lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_breadcrumbs_lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
 msgid "Latus Studio"
 msgstr "Latus Studio"
 
@@ -48,6 +120,48 @@ msgstr "Latus Studio"
 #: model:ir.model.fields,help:lts_studio.field_project_task__lts_studio_request
 msgid "Marks this task as a Latus Studio request."
 msgstr "Kennzeichnet diese Aufgabe als Latus-Studio-Anfrage."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "New request"
+msgstr "Neue Anfrage"
+
+#. module: lts_studio
+#: code:addons/lts_studio/controllers/portal.py:0
+msgid "No project is set up for your company yet."
+msgstr "Für Ihr Unternehmen ist noch kein Projekt eingerichtet."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "No project is set up for your company yet. Please contact Latus."
+msgstr ""
+"Für Ihr Unternehmen ist noch kein Projekt eingerichtet. Bitte wenden Sie "
+"sich an Latus."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "No requests yet."
+msgstr "Noch keine Anfragen."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Please do not enter passwords or other confidential data."
+msgstr "Bitte keine Kennwörter oder andere vertrauliche Daten eingeben."
+
+#. module: lts_studio
+#: code:addons/lts_studio/controllers/portal.py:0
+msgid "Please fill in all fields."
+msgstr "Bitte füllen Sie alle Felder aus."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Prepare the change"
+msgstr "Änderung vorbereiten"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Project"
+msgstr "Projekt"
 
 #. module: lts_studio
 #: model:ir.model.fields,field_description:lts_studio.field_project_task__lts_studio_state
@@ -70,9 +184,34 @@ msgid "Requests"
 msgstr "Anfragen"
 
 #. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Review and decide"
+msgstr "Prüfen und entscheiden"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Save"
+msgstr "Speichern"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Select a request or create a new one."
+msgstr "Wählen Sie eine Anfrage oder erstellen Sie eine neue."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Short title"
+msgstr "Kurzer Titel"
+
+#. module: lts_studio
 #: model:ir.model.fields,field_description:lts_studio.field_project_task__lts_studio_request
 msgid "Studio Request"
 msgstr "Studio-Anfrage"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Submit for review"
+msgstr "Zur Prüfung einreichen"
 
 #. module: lts_studio
 #: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__submitted
@@ -85,3 +224,28 @@ msgstr "Eingereicht"
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
 msgid "Title"
 msgstr "Titel"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "What should work better?"
+msgstr "Was soll besser funktionieren?"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "What would you like to improve?"
+msgstr "Was möchten Sie verbessern?"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Your request"
+msgstr "Ihre Anfrage"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Your requests"
+msgstr "Ihre Anfragen"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "e.g. Keep an eye on the project budget"
+msgstr "z. B. Projektbudget im Blick behalten"

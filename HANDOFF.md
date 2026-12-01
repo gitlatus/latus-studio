@@ -172,3 +172,44 @@ Details in `PILOT.md`.
   Ansatzpunkt im Formular `project.view_task_form2`.
 - **Nicht geprüft:** Installation in Odoo. Lokal gibt es kein Odoo mit Datenbank; das zeigt erst der Odoo.sh-Build
   des gepushten Branches.
+
+## `lts_studio` auf Staging installiert und getestet – 2026-12-02
+
+Über die JSON-2-API mit dem Admin-Schlüssel (`tools/odoo_sandbox.py` und Testskripte im Scratchpad):
+- Modulliste aktualisiert, `lts_studio` 20.0.1.0.0 installiert; `project` 20.0.1.4 wurde mitinstalliert.
+- Abnahmekriterien aus Issue 1, alle erfüllt:
+  1. Installation ohne Fehler.
+  2. Menü «Latus Studio → Requests» und Aktion vorhanden; eine über die Aktion angelegte Aufgabe ist eine Anfrage und
+     startet in «Draft».
+  3. Statuswechsel erscheint im Chatter («Draft → Submitted (Request Status)»). In Odoo 20 liegt die technische
+     Nachverfolgung im separaten Modul `mail_tracking` (nicht installiert); die Chatter-Meldung kommt trotzdem.
+  4. Unter «Requests» erscheint nur die Anfrage, nicht die normale Aufgabe; das Feld steht im Aufgabenformular nur bei
+     Anfragen, die Standardliste der Aufgaben ist unverändert.
+  5. Deutsch auf Staging aktiviert: Menü «Latus Studio → Anfragen», «Studio-Anfrage», «Anfragestatus» und alle Statuswerte
+     erscheinen übersetzt.
+- Testdaten auf Staging, als Test benannt: Projekt «TEST Latus Studio (Claude API-Test)» (id 1), Aufgaben id 3 (Anfrage) und
+  id 4 (normale Aufgabe).
+- Nicht geprüft: Darstellung in der Weboberfläche (nur über API und Ansichtsdefinition geprüft).
+- Achtung: Ein neuer Build von `stage` auf Odoo.sh startet voraussichtlich wieder mit einer Kopie von `Prod`. Dann sind
+  Installation, Deutsch und Testdaten auf Staging wieder weg, solange `lts_studio` nicht auf `Prod` installiert ist.
+- `tools/odoo_sandbox.py`: Wartezeit auf 300 s erhöht, weil Modulinstallationen länger dauern.
+
+## Portal-Kachel «Latus Studio» – 2026-12-02 (`lts_studio` 20.0.1.1.0)
+
+- Vorbild: `pdc-online-ch/lts_portal_time_off` (Odoo 18, Kachel per Template-Erbe in `portal.portal_my_home`).
+  In Odoo 20 sind Portal-Kacheln Datensätze `portal.entry`; deshalb `data/portal_entry_data.xml`
+  (`is_config_card`, immer sichtbar, Kategorie wie Projekte/Aufgaben, Symbol `static/src/img/studio.svg`).
+- Seiten nach dem Vorbild von `index.html`, jetzt echt statt Demo:
+  `/my/studio` (Liste links, gewählte Anfrage rechts mit Ablauf), `/my/studio/<id>`, `/my/studio/new` (Formular),
+  `POST /my/studio/<id>/submit` (Entwurf → Eingereicht; Statuswechsel im Chatter, Autor voraussichtlich der Portalbenutzer).
+  Brotkrumen «Latus Studio».
+- Rechte: Portalbenutzer haben keine Rechte auf `project.task`; der Controller arbeitet mit `sudo()` und filtert immer auf
+  Anfragen der eigenen Firma (`partner_id child_of` Firma des Benutzers). Neue Anfragen landen in einem Projekt, dessen Kunde
+  die Firma ist; bei mehreren Projekten wählt der Benutzer, ohne Projekt erscheint ein Hinweis.
+- Automatischer Test `tests/test_portal.py` (HttpCase, zwei Firmen): Kachel vorhanden, Liste und Detail nur eigene Firma
+  (fremde Anfrage → 404), fremde Anfrage nicht einreichbar, Anlegen und Einreichen funktioniert.
+- `de.po` um alle neuen Texte ergänzt.
+- Geprüft: Python/XML/SVG-Syntax, Zeilenlänge. **Nicht geprüft:** Installation, Test und Darstellung in Odoo (braucht Push
+  nach `stage`).
+- Offen: Jedes Projekt mit der Firma als Kunde ist für Anfragen wählbar; falls das zu weit ist, später ein Kennzeichen am
+  Projekt. Kein Chatter im Portal (folgt mit Issue 3).

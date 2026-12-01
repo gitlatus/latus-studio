@@ -58,7 +58,9 @@ Erst danach (nicht im Pilot): Anbindung an einen Agenten für Kundenprojekte, Ü
 - Auslösen dürfen nur Personen mit Schreibrecht auf das Repository (prüft die Action).
 - Der Agent pusht nur auf eigene Branches und merged nie. Branch-Schutz auf `Prod` und `stage`: Pull Request mit Freigabe nötig.
 - Die Claude GitHub App erhält Zugriff nur auf `latus-studio`, nicht auf `latus` oder Kundenrepositories.
-- API-Schlüssel nur als GitHub-Secret `ANTHROPIC_API_KEY`, mit Ausgabenlimit in der Claude Console.
+- Zugang zu Claude im Pilot über Andrés Claude-Abo: Token aus `claude setup-token`, nur als GitHub-Secret
+  `CLAUDE_CODE_OAUTH_TOKEN`. Die Nutzung zählt gegen die Limits des Abos, es fallen keine API-Kosten an. Für den späteren
+  Betrieb (geteilt, mehrere Personen) einen API-Schlüssel mit Ausgabenlimit verwenden.
 - Laufzeit pro Lauf höchstens 30 Minuten, höchstens 40 Agentenschritte (im Workflow festgelegt).
 
 ## Einrichtung (einmalig)
@@ -66,11 +68,11 @@ Erst danach (nicht im Pilot): Anbindung an einen Agenten für Kundenprojekte, Ü
 | Schritt | Wer | Stand |
 |---|---|---|
 | Claude GitHub App in `gitlatus` installieren, Zugriff **nur auf `latus-studio`** | André (Org-Admin) | offen |
-| In der Claude Console einen Workspace «latus-pilot» mit Ausgabenlimit anlegen, API-Schlüssel erzeugen | André | offen |
-| Schlüssel als Repository-Secret `ANTHROPIC_API_KEY` in `gitlatus/latus-studio` hinterlegen | André | offen |
+| Im Terminal `claude setup-token` ausführen (mit dem Claude-Abo anmelden) und den Token kopieren | André | offen |
+| Token als Repository-Secret `CLAUDE_CODE_OAUTH_TOKEN` in `gitlatus/latus-studio` hinterlegen | André | offen |
 | Standard-Branch von `gitlatus/latus-studio` auf `stage` umstellen (Settings → General → Default branch) | André | offen |
 | Branch-Schutz für `Prod` und `stage`: Pull Request und eine Freigabe nötig, kein direkter Push | André | offen |
-| `.github/workflows/claude.yml`, `.gitignore`, `AGENTS.md`, `CLAUDE.md` nach `stage` bringen | André | vorbereitet, nicht committet |
+| `.github/workflows/claude.yml`, `.gitignore`, `AGENTS.md`, `CLAUDE.md` nach `stage` bringen | André | erledigt |
 | Odoo.sh: prüfen, dass neue Branches automatisch in «Development» landen | André | offen |
 
 **Standard-Branch:** GitHub startet Workflows für Issue-Kommentare immer mit der Workflow-Datei auf dem Standard-Branch.

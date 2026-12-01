@@ -18,12 +18,13 @@ eigene Entwicklung, und wenn keine Änderung eine der Sicherheitsregeln unten ve
 2. **Issue in `gitlatus/latus` anlegen:** Titel, Odoo-Aufgabennummer, Ziel, gewünschtes Verhalten, betroffenes Modul,
    Abnahmekriterien. Keine Kundendaten, keine Zugangsdaten.
 3. **Agent starten:** im Issue kommentieren: `@claude Bitte umsetzen.`
-4. **Agent arbeitet** im GitHub-Runner auf einem Branch `claude/...` (Basis `prod`) und meldet sich im Issue mit Zusammenfassung,
+4. **Agent arbeitet** im GitHub-Runner auf einem Branch `claude/...` (Basis `test_261201_auto`) und meldet sich im Issue mit Zusammenfassung,
    Testanleitung und offenen Punkten sowie einem Link zum Erstellen des Pull Requests.
 5. **Odoo.sh baut den Branch** als Development-Build (frische Datenbank, Demo-Daten). Dort testen.
    Den Branch nie auf Staging ziehen.
 6. **Nachbessern:** Rückfragen und Korrekturen als Kommentar mit `@claude` im Issue oder im Pull-Request-Review.
-7. **Pull Request erstellen** (Link des Agenten) und **Review durch Kyle.** Mergen nach `prod` nur durch Latus, wie bisher.
+7. **Pull Request erstellen** (Link des Agenten) und **Review durch Kyle.** Gemergt wird nur nach `test_261201_auto` und nur durch Latus.
+   Im Pilot geht nichts nach `prod`.
 8. **Bewertung** unten eintragen.
 
 ## Sicherheitsregeln für den Pilot
@@ -44,14 +45,22 @@ eigene Entwicklung, und wenn keine Änderung eine der Sicherheitsregeln unten ve
 | In der Claude Console einen Workspace «latus-pilot» mit Ausgabenlimit anlegen, API-Schlüssel erzeugen | André | offen |
 | Schlüssel als Repository-Secret `ANTHROPIC_API_KEY` in `gitlatus/latus` hinterlegen | André | offen |
 | Branch-Schutz für `prod` prüfen: Pull Request und eine Freigabe nötig, kein direkter Push | André | offen |
-| Standard-Branch von `gitlatus/latus` auf `prod` umstellen (Settings → General → Default branch) | André | entschieden, offen |
-| `.github/workflows/claude.yml` und `CLAUDE.md` aus Branch `pilot/claude-agent` nach `prod` übernehmen | André | vorbereitet |
+| Standard-Branch von `gitlatus/latus` während des Pilots auf `test_261201_auto` umstellen (Settings → General → Default branch) | André | offen, siehe unten |
+| `.github/workflows/claude.yml` und `CLAUDE.md` aus Branch `pilot/claude-agent-test` nach `test_261201_auto` übernehmen | André | vorbereitet, nicht committet |
 | Odoo.sh: prüfen, dass neue Branches automatisch in «Development» landen und welche Module Dev-Builds installieren | André | offen |
 
-**Standard-Branch (entschieden 2026-12-01):** GitHub startet Workflows für Issue-Kommentare immer mit der Workflow-Datei auf dem
-Standard-Branch. Bisher war das `main`, der seit April veraltet ist. Entscheidung: Standard-Branch wird `prod`. Damit liegen
-Workflow und `CLAUDE.md` an einem Ort, und neue Pull Requests zielen automatisch auf `prod`. `main` bleibt bestehen,
-wird aber nicht mehr verwendet. Die Odoo.sh-Einstellungen (Produktionszweig) sind davon unabhängig.
+**Nur Testzweig (Vorgabe André, 2026-12-01):** Im Pilot wird nichts in `prod` gemacht. Basis und Ziel ist `test_261201_auto`.
+Die frühere Entscheidung «Standard-Branch wird `prod`» ist damit überholt.
+
+GitHub startet Workflows für Issue-Kommentare immer mit der Workflow-Datei auf dem Standard-Branch (derzeit das veraltete `main`).
+Vorschlag: Standard-Branch für die Dauer des Pilots auf `test_261201_auto` stellen. Dann liegen Workflow und `CLAUDE.md` an einem
+Ort, und Pull Requests zielen automatisch auf den Testzweig. Wechselt der Testzweig, müssen Standard-Branch und `base_branch` im
+Workflow angepasst werden.
+
+**Hinweis:** Der erste Pilot-Commit `0f799a6` (Workflow und `CLAUDE.md` mit Basis `prod`) ist bereits auf `origin/prod` gepusht.
+Er hat derzeit keine Wirkung: Der Standard-Branch ist `main`, und ohne Secret kann die Action nicht laufen.
+Entscheidung André (2026-12-01): Er bleibt in `prod`, kein Revert. Der Standard-Branch darf deshalb nicht auf `prod` gestellt
+werden, solange dort die Workflow-Datei mit `base_branch: prod` liegt.
 
 ## Bewertungsbogen
 

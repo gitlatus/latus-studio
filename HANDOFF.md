@@ -127,3 +127,7 @@ Im Repository `latus` liegt auf dem lokalen Branch `pilot/claude-agent` (Basis `
 `.github/workflows/claude.yml` (Claude Code Action v1, Auslöser `@claude`, Basis `prod`, 30 min, 40 Schritte) und `CLAUDE.md`
 (Regeln für den Agenten). Noch offen: GitHub App, API-Schlüssel, Branch-Schutz – siehe `PILOT.md`.
 Entschieden: Standard-Branch von `gitlatus/latus` wird `prod` (Umstellung durch André auf GitHub).
+**Geändert:** Im Pilot nichts in `prod`, sondern nur in `test_261201_auto` (Vorgabe André). Lokaler Branch
+`pilot/claude-agent-test` (Basis `origin/test_261201_auto`, nicht committet) mit `base_branch: test_261201_auto`.
+Der erste Pilot-Commit `0f799a6` liegt bereits auf `origin/prod` und ist wirkungslos; er bleibt dort (Entscheidung André).
+Details in `PILOT.md`.

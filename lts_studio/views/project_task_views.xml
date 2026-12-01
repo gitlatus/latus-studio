@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_task_form_lts_studio" model="ir.ui.view">
+        <field name="name">project.task.form.lts.studio</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="lts_studio_request" invisible="1"/>
+                <field name="lts_studio_state" invisible="not lts_studio_request"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_list_lts_studio" model="ir.ui.view">
+        <field name="name">project.task.list.lts.studio</field>
+        <field name="model">project.task</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Requests" default_order="write_date desc">
+                <field name="name" string="Title"/>
+                <field name="project_id"/>
+                <field name="partner_id"/>
+                <field name="lts_studio_state"/>
+                <field name="write_date" string="Last Updated"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_task_search_lts_studio" model="ir.ui.view">
+        <field name="name">project.task.search.lts.studio</field>
+        <field name="model">project.task</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Requests">
+                <field name="name" string="Title"/>
+                <field name="project_id"/>
+                <field name="partner_id" operator="child_of"/>
+                <filter string="Draft" name="lts_studio_draft" domain="[('lts_studio_state', '=', 'draft')]"/>
+                <filter string="Submitted" name="lts_studio_submitted"
+                        domain="[('lts_studio_state', '=', 'submitted')]"/>
+                <filter string="In Review" name="lts_studio_in_review"
+                        domain="[('lts_studio_state', '=', 'in_review')]"/>
+                <filter string="Approved" name="lts_studio_approved" domain="[('lts_studio_state', '=', 'approved')]"/>
+                <filter string="Rejected" name="lts_studio_rejected" domain="[('lts_studio_state', '=', 'rejected')]"/>
+                <group>
+                    <filter string="Request Status" name="groupby_lts_studio_state"
+                            context="{'group_by': 'lts_studio_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_lts_studio_request" model="ir.actions.act_window">
+        <field name="name">Requests</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('lts_studio_request', '=', True)]</field>
+        <field name="context">{'default_lts_studio_request': True}</field>
+        <field name="search_view_id" ref="view_task_search_lts_studio"/>
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_task_list_lts_studio')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('project.view_task_form2')}),
+        ]"/>
+    </record>
+
+</odoo>

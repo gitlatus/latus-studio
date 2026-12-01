@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_lts_studio_root" name="Latus Studio" groups="base.group_user" sequence="60"/>
+
+    <menuitem id="menu_lts_studio_request" name="Requests" parent="menu_lts_studio_root"
+              action="action_lts_studio_request" sequence="10"/>
+
+</odoo>

@@ -159,3 +159,16 @@ Details in `PILOT.md`.
 - Erste Prüfung (lesend): Datenbank praktisch leer. 64 Module installiert, als Apps nur `website` und `mail` (Discuss);
   `portal` installiert, `project` und `l10n_ch` nicht. Firma «My Company» ohne Land, nur Sprache Englisch.
   Für `lts_studio` reicht die Abhängigkeit `project`; Odoo installiert sie mit.
+
+## Modul `lts_studio` – Issue 1 von Claude lokal umgesetzt – 2026-12-02
+
+- Branch `lts-studio-01-grundgeruest` (Basis `stage`, nicht committet, nicht gepusht). Umgesetzt von Claude in der
+  Desktop-Sitzung, nicht vom GitHub-Agenten. Kann als Vergleich dienen, wenn der Agent dasselbe Issue bearbeitet.
+- Inhalt: `lts_studio` 20.0.1.0.0, abhängig von `project`. Felder `lts_studio_request` und `lts_studio_state`
+  (Entwurf, Eingereicht, In Prüfung, Freigegeben, Abgelehnt; im Chatter nachverfolgt) auf `project.task`.
+  Menü «Latus Studio → Requests» mit eigener Liste und Suche (Filter und Gruppierung nach Status); im Aufgabenformular
+  Status nach dem Feld Kunde, nur bei Anfragen sichtbar. `i18n/de.po` mit allen 12 Strings. Kein Icon, keine eigenen Rechte.
+- Geprüft: Python-Syntax, XML wohlgeformt, Zeilen ≤ 120 Zeichen, Format der `de.po`-Verweise wie in Odoo 20,
+  Ansatzpunkt im Formular `project.view_task_form2`.
+- **Nicht geprüft:** Installation in Odoo. Lokal gibt es kein Odoo mit Datenbank; das zeigt erst der Odoo.sh-Build
+  des gepushten Branches.

@@ -1,0 +1,3 @@
+# Einheitliche Zeilenenden (LF) im Repository und im Arbeitsordner,
+# unabhängig vom Betriebssystem und von core.autocrlf.
+* text=auto eol=lf

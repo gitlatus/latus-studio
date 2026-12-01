@@ -40,6 +40,11 @@ Lokal über `py -m http.server 8765 --bind 127.0.0.1` ausgeliefert und im Browse
 - **Kleiner Darstellungsfehler:** Der Abstand oben und unten im Hauptbereich fehlt. `main` hat zugleich die Klasse `shell`, und `.shell{padding:0 28px}` überschreibt `main{padding:45px 0 80px}` (Klasse schlägt Elementselektor). Folge: «LATUS STUDIO · KONZEPTTEST» klebt direkt am Demo-Banner. **Behoben am 2026-12-01:** In `index.html` heissen die Selektoren jetzt `main.shell` (Desktop 45/80 px, Handy 30 px oben); die Seitenabstände von `.shell` bleiben. Im Browser nachgemessen: Desktop oben 45 px, unten 80 px, links 28 px; Handy oben 30 px, links 18 px, kein waagrechtes Scrollen.
 - Hinweis: Den Bestätigungsdialog beim Zurücksetzen habe ich per Skript bestätigt, nicht von Hand.
 
+### Repository – 2026-12-01
+
+- Erster Commit `0ec5f1b` auf `master` (ohne Remote, nichts gepusht).
+- `.gitattributes` mit `* text=auto eol=lf`: Alle Textdateien haben im Repository und im Arbeitsordner LF, auch unter Windows mit `core.autocrlf=true`. Geprüft mit `git ls-files --eol`: alle Dateien `i/lf w/lf`, keine Änderung an bestehenden Dateien.
+
 ### Leitlinien für alle Stufen
 
 1. **Mandant kommt nur vom Server.** Jede Abfrage wird serverseitig über die Kunden-ID aus der Sitzung gefiltert, nie über einen Wert aus dem Browser. Als zweite Sicherung Row-Level-Security in PostgreSQL.
@@ -93,3 +98,32 @@ Hosting-Ort (Schweiz/EU), Zugang zu Claude (Anthropic API direkt oder über eine
 ### Nächster sinnvoller Schritt
 
 Fragen 1 bis 4 mit André und Kyle klären und als Architekturentscheidung festhalten. Danach Stufe 1 umsetzen.
+(Überholt durch die Entscheidung unten.)
+
+## Entscheidung und Pilot – 2026-12-01
+
+**Richtung (André):** Das Kundenportal entsteht langfristig im Odoo-Kundenportal der Latus-Instanz («Latus Studio» als
+Portalbereich), nicht als eigener Server. Anfragen werden dort zu Aufgaben im Kundenprojekt. Stufe 1 oben (eigener Server mit
+Login und Rollen) entfällt damit; Portalbenutzer, Kundentrennung über Record Rules, Verlauf im Chatter und Status liefert Odoo.
+Dieser Prototyp bleibt als klickbarer Konzeptentwurf.
+
+**Antworten auf offene Fragen:**
+- Kunden nutzen das Odoo-Portal bisher nur für Rechnungen, nicht für Aufgaben oder Tickets.
+- Jeder Kunde hat ein eigenes GitHub-Repository, in der Regel unter der Organisation `gitlatus`.
+- Kyle prüft die Pull Requests im Pilot.
+
+**Befund aus dem Repository `gitlatus/latus` (nur gelesen):**
+- Vorhanden: Projekt ↔ GitHub-Repository/Branches (`lts_project_used_modules`), Pull Requests an Aufgaben mit geplantem Merge
+  (`lts_github_pull_request`), Odoo.sh-Anbindung (`lts_odoo_sh_staging_auto_backup`), Playwright über Jenkins
+  (`lts_playwright_tests`).
+- Risiko für jeden Agenten in dieser Instanz: ein globaler GitHub-Token mit Merge-Recht (jeder interne Benutzer kann
+  Pull-Request-Einträge anlegen und «Merge now» auslösen), ein Odoo.sh-Session-Cookie für alle Kundenprojekte und Jenkins-Zugang
+  liegen in der Datenbank. Odoo.sh-Staging ist eine Kopie davon, inklusive dieser Werte. **Agenten laufen deshalb nie in der
+  Latus-Instanz oder ihrem Staging**, sondern ausserhalb (GitHub Actions); Odoo stösst später nur an und zeigt den Status.
+- `main` ist seit April veraltet, `prod` ist der Produktionszweig.
+
+**Interner Pilot gestartet (Vorbereitung):** Ablauf, Sicherheitsregeln, Einrichtung und Bewertungsbogen in `PILOT.md`.
+Im Repository `latus` liegt auf dem lokalen Branch `pilot/claude-agent` (Basis `prod`, nicht committet):
+`.github/workflows/claude.yml` (Claude Code Action v1, Auslöser `@claude`, Basis `prod`, 30 min, 40 Schritte) und `CLAUDE.md`
+(Regeln für den Agenten). Noch offen: GitHub App, API-Schlüssel, Branch-Schutz – siehe `PILOT.md`.
+Entschieden: Standard-Branch von `gitlatus/latus` wird `prod` (Umstellung durch André auf GitHub).

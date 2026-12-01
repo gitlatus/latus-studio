@@ -1,39 +1,63 @@
 # Interner Pilot – Claude als Entwicklungsagent
 
-Stand: 2026-12-01 · Verantwortlich: André (Ablauf), Kyle (Review)
+Stand: 2026-12-02 · Verantwortlich: André (Ablauf), Kyle (Review)
 
 ## Ziel
 
-Herausfinden, ob ein Agent für kleine, echte Odoo-Aufgaben brauchbare Änderungen liefert, und zu welchem Aufwand.
-Nur mit dem eigenen Repository `gitlatus/latus`, ohne Kunden, ohne Kundendaten und ohne Portal.
+Herausfinden, ob ein Agent brauchbare Odoo-Änderungen liefert, und zu welchem Aufwand. Der Agent baut dabei Schritt für Schritt
+das Odoo-Modul `lts_studio` für das Latus-Studio-Kundenportal. Pilot und Produkt entstehen also zusammen.
+
+**Umgebung:** Repository `gitlatus/latus-studio` mit eigenem Odoo.sh-Projekt (Odoo 20.0). Das ist eine interne Sandbox,
+getrennt von der Latus-Instanz: keine Kundendaten und keine Zugänge zu GitHub, Odoo.sh oder Jenkins der Latus-Instanz.
 
 Der Pilot ist erfolgreich, wenn bei den meisten Aufgaben die Prüfung und Nacharbeit durch Latus deutlich weniger Zeit braucht als
 eigene Entwicklung, und wenn keine Änderung eine der Sicherheitsregeln unten verletzt.
 
+## Branches (Odoo.sh)
+
+| Branch | Rolle |
+|---|---|
+| `Prod` | Produktion des Sandbox-Projekts. Nur Latus merged dorthin. |
+| `stage` | Staging. Basis und Ziel aller Änderungen des Agenten. |
+| `claude/...` | Branches des Agenten, auf Odoo.sh Development-Builds (frische Datenbank, Demo-Daten). |
+| `master` | wird nicht verwendet |
+
 ## Ablauf pro Aufgabe
 
-1. **Aufgabe wählen:** klein (ca. 1–4 h Entwicklung), ein Modul, klar beschreibbar. Gut: Feld oder Ansicht ergänzen, kleiner Fehler,
-   Übersetzung, Bericht anpassen. Nicht im Pilot: Integrationen (GitHub, Odoo.sh, Jenkins, Vault, EBICS, Zahlungen), Migrationen,
-   Änderungen an Zugriffsrechten.
-2. **Issue in `gitlatus/latus` anlegen:** Titel, Odoo-Aufgabennummer, Ziel, gewünschtes Verhalten, betroffenes Modul,
-   Abnahmekriterien. Keine Kundendaten, keine Zugangsdaten.
+1. **Aufgabe wählen:** ein klar abgegrenzter Schritt am Modul `lts_studio` (Vorschläge unten), ca. 1–4 h Entwicklung.
+2. **Issue in `gitlatus/latus-studio` anlegen:** Titel, Ziel, gewünschtes Verhalten, Abnahmekriterien.
+   Keine Kundendaten, keine Zugangsdaten.
 3. **Agent starten:** im Issue kommentieren: `@claude Bitte umsetzen.`
-4. **Agent arbeitet** im GitHub-Runner auf einem Branch `claude/...` (Basis `test_261201_auto`) und meldet sich im Issue mit Zusammenfassung,
+4. **Agent arbeitet** im GitHub-Runner auf einem Branch `claude/...` (Basis `stage`) und meldet sich im Issue mit Zusammenfassung,
    Testanleitung und offenen Punkten sowie einem Link zum Erstellen des Pull Requests.
-5. **Odoo.sh baut den Branch** als Development-Build (frische Datenbank, Demo-Daten). Dort testen.
-   Den Branch nie auf Staging ziehen.
+5. **Odoo.sh baut den Branch** als Development-Build. Dort testen.
 6. **Nachbessern:** Rückfragen und Korrekturen als Kommentar mit `@claude` im Issue oder im Pull-Request-Review.
-7. **Pull Request erstellen** (Link des Agenten) und **Review durch Kyle.** Gemergt wird nur nach `test_261201_auto` und nur durch Latus.
-   Im Pilot geht nichts nach `prod`.
+7. **Pull Request nach `stage` erstellen** (Link des Agenten) und **Review durch Kyle.** Gemergt wird nur durch Latus.
 8. **Bewertung** unten eintragen.
+
+## Vorgeschlagene Pilotaufgaben (Modul `lts_studio`)
+
+In dieser Reihenfolge, jede als eigenes Issue:
+
+1. **Grundgerüst und Anfrage im Backend:** Modul `lts_studio` (abhängig von `project`). Eine Anfrage ist eine `project.task`
+   mit Kennzeichen `lts_studio_request` und Status `lts_studio_state` (Entwurf, Eingereicht, In Prüfung, Freigegeben, Abgelehnt),
+   Änderungen im Chatter nachverfolgt. Menü «Latus Studio» mit Liste der Anfragen. `i18n/de.po`.
+   *Abnahme:* Modul installiert sich auf einem Development-Build, Anfrage im Backend anlegbar, Statuswechsel im Chatter sichtbar.
+2. **Freigabe nur durch Latus:** Gruppe «Latus Studio Reviewer». Nur sie darf auf «Freigegeben» oder «Abgelehnt» setzen.
+   Automatischer Test (TransactionCase), der das prüft.
+3. **Portal «Meine Anfragen»:** Seite unter `/my` mit Liste und Detail der eigenen Anfragen, Formular für neue Anfragen
+   in Projekten, die mit dem Portalbenutzer geteilt sind. Nachrichten über den Chatter.
+4. **Kundentrennung testen:** automatischer Test mit zwei Portalbenutzern verschiedener Kunden. Keiner sieht oder ändert die
+   Anfragen des anderen, weder im Portal noch über RPC.
+
+Erst danach (nicht im Pilot): Anbindung an einen Agenten für Kundenprojekte, Übernahme in die Latus-Instanz.
 
 ## Sicherheitsregeln für den Pilot
 
-- Der Agent läuft nur in GitHub Actions, nie in der Latus-Odoo-Instanz oder ihrem Staging. Dort liegen GitHub-Token,
-  Odoo.sh-Session und Jenkins-Zugang für alle Kunden.
+- Der Agent läuft nur in GitHub Actions, nie in der Latus-Odoo-Instanz oder ihrem Staging.
 - Auslösen dürfen nur Personen mit Schreibrecht auf das Repository (prüft die Action).
-- Der Agent pusht nur auf eigene Branches und merged nie. Branch-Schutz auf `prod`: Pull Request mit Freigabe nötig.
-- `claude/...`-Branches bleiben auf Odoo.sh in «Development». Staging enthält Produktionsdaten.
+- Der Agent pusht nur auf eigene Branches und merged nie. Branch-Schutz auf `Prod` und `stage`: Pull Request mit Freigabe nötig.
+- Die Claude GitHub App erhält Zugriff nur auf `latus-studio`, nicht auf `latus` oder Kundenrepositories.
 - API-Schlüssel nur als GitHub-Secret `ANTHROPIC_API_KEY`, mit Ausgabenlimit in der Claude Console.
 - Laufzeit pro Lauf höchstens 30 Minuten, höchstens 40 Agentenschritte (im Workflow festgelegt).
 
@@ -41,26 +65,28 @@ eigene Entwicklung, und wenn keine Änderung eine der Sicherheitsregeln unten ve
 
 | Schritt | Wer | Stand |
 |---|---|---|
-| Claude GitHub App für die Organisation `gitlatus` installieren, Zugriff **nur auf `latus`** | André (Org-Admin) | offen |
+| Claude GitHub App in `gitlatus` installieren, Zugriff **nur auf `latus-studio`** | André (Org-Admin) | offen |
 | In der Claude Console einen Workspace «latus-pilot» mit Ausgabenlimit anlegen, API-Schlüssel erzeugen | André | offen |
-| Schlüssel als Repository-Secret `ANTHROPIC_API_KEY` in `gitlatus/latus` hinterlegen | André | offen |
-| Branch-Schutz für `prod` prüfen: Pull Request und eine Freigabe nötig, kein direkter Push | André | offen |
-| Standard-Branch von `gitlatus/latus` während des Pilots auf `test_261201_auto` umstellen (Settings → General → Default branch) | André | offen, siehe unten |
-| `.github/workflows/claude.yml` und `CLAUDE.md` aus Branch `pilot/claude-agent-test` nach `test_261201_auto` übernehmen | André | vorbereitet, nicht committet |
-| Odoo.sh: prüfen, dass neue Branches automatisch in «Development» landen und welche Module Dev-Builds installieren | André | offen |
+| Schlüssel als Repository-Secret `ANTHROPIC_API_KEY` in `gitlatus/latus-studio` hinterlegen | André | offen |
+| Standard-Branch von `gitlatus/latus-studio` auf `stage` umstellen (Settings → General → Default branch) | André | offen |
+| Branch-Schutz für `Prod` und `stage`: Pull Request und eine Freigabe nötig, kein direkter Push | André | offen |
+| `.github/workflows/claude.yml`, `.gitignore`, `AGENTS.md`, `CLAUDE.md` nach `stage` bringen | André | vorbereitet, nicht committet |
+| Odoo.sh: prüfen, dass neue Branches automatisch in «Development» landen | André | offen |
 
-**Nur Testzweig (Vorgabe André, 2026-12-01):** Im Pilot wird nichts in `prod` gemacht. Basis und Ziel ist `test_261201_auto`.
-Die frühere Entscheidung «Standard-Branch wird `prod`» ist damit überholt.
+**Standard-Branch:** GitHub startet Workflows für Issue-Kommentare immer mit der Workflow-Datei auf dem Standard-Branch.
+In `latus-studio` ist das derzeit `master`. Mit `stage` als Standard-Branch liegen Workflow und Regeln dort, wo der Agent arbeitet,
+und Pull Requests zielen automatisch auf `stage`. In der Sandbox hat das keine weiteren Auswirkungen.
 
-GitHub startet Workflows für Issue-Kommentare immer mit der Workflow-Datei auf dem Standard-Branch (derzeit das veraltete `main`).
-Vorschlag: Standard-Branch für die Dauer des Pilots auf `test_261201_auto` stellen. Dann liegen Workflow und `CLAUDE.md` an einem
-Ort, und Pull Requests zielen automatisch auf den Testzweig. Wechselt der Testzweig, müssen Standard-Branch und `base_branch` im
-Workflow angepasst werden.
+**Odoo-Quelltext für den Agenten:** Der Workflow lädt Odoo 20.0 Community nach `odoo-src/` (in `.gitignore`), damit der Agent
+Modelle und Ansichten nachlesen kann. Enterprise ist dort nicht verfügbar.
 
-**Hinweis:** Der erste Pilot-Commit `0f799a6` (Workflow und `CLAUDE.md` mit Basis `prod`) ist bereits auf `origin/prod` gepusht.
-Er hat derzeit keine Wirkung: Der Standard-Branch ist `main`, und ohne Secret kann die Action nicht laufen.
-Entscheidung André (2026-12-01): Er bleibt in `prod`, kein Revert. Der Standard-Branch darf deshalb nicht auf `prod` gestellt
-werden, solange dort die Workflow-Datei mit `base_branch: prod` liegt.
+## Pilot in der Latus-Instanz (beendet)
+
+Der erste Ansatz lief im Repository `gitlatus/latus`. Stand dort:
+- `0f799a6` (Workflow und `CLAUDE.md`, Basis `prod`) ist auf `origin/prod`. Revert `ee4d560` liegt lokal auf `revert_pilot_prod`;
+  André pusht ihn selbst.
+- `64859f9` (Basis `test_261201_auto`) bleibt im Testzweig stehen (Entscheidung André). Ohne GitHub App und Secret für `latus`
+  ist er wirkungslos.
 
 ## Bewertungsbogen
 
@@ -71,9 +97,11 @@ Pro Aufgabe eine Zeile. Zeiten in Minuten.
 | 1 | | | | | | | | | | | |
 | 2 | | | | | | | | | | | |
 | 3 | | | | | | | | | | | |
+| 4 | | | | | | | | | | | |
 
 ## Danach entscheiden
 
 - Lohnt es sich? Wenn ja: welche Arten von Aufgaben eignen sich, welche nicht.
+- Taugt das Modul `lts_studio` als Grundlage für das Kundenportal in der Latus-Instanz?
 - Nächster Schritt wäre ein Pilotkunde mit eigenem Repository und eigenem, nur auf dieses Repository beschränkten Zugriff,
-  ausgelöst aus einer Aufgabe im Odoo-Kundenportal.
+  ausgelöst aus einer Anfrage im Odoo-Kundenportal.

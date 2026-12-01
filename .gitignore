@@ -1,0 +1,6 @@
+# Odoo source checked out by the Claude workflow (read-only reference)
+/odoo-src/
+
+# Python
+__pycache__/
+*.py[co]

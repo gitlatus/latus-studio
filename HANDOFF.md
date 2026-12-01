@@ -129,5 +129,20 @@ Im Repository `latus` liegt auf dem lokalen Branch `pilot/claude-agent` (Basis `
 Entschieden: Standard-Branch von `gitlatus/latus` wird `prod` (Umstellung durch André auf GitHub).
 **Geändert:** Im Pilot nichts in `prod`, sondern nur in `test_261201_auto` (Vorgabe André). Lokaler Branch
 `pilot/claude-agent-test` (Basis `origin/test_261201_auto`, nicht committet) mit `base_branch: test_261201_auto`.
-Der erste Pilot-Commit `0f799a6` liegt bereits auf `origin/prod` und ist wirkungslos; er bleibt dort (Entscheidung André).
+Der erste Pilot-Commit `0f799a6` liegt bereits auf `origin/prod` und ist wirkungslos. Entscheidung geändert: Revert
+`ee4d560` vorbereitet (lokaler Branch `revert_pilot_prod`), Push nach `prod` durch André.
 Details in `PILOT.md`.
+
+## Pilot zieht in die Sandbox – 2026-12-02
+
+- André hat für `gitlatus/latus-studio` ein eigenes Odoo.sh-Projekt angelegt (Odoo 20.0), weil der Pilot in der Latus-Instanz
+  zu heikel ist. Branches: `Prod` = Produktion, `stage` = Staging, `master` unbenutzt.
+- Entscheidung: Der Agent baut als Pilotaufgaben schrittweise das Odoo-Modul `lts_studio` (Kundenportal-Anfragen als Aufgaben).
+  Vier vorgeschlagene Issues in `PILOT.md`.
+- Vorbereitet auf `stage`, nicht committet: `.github/workflows/claude.yml` (Basis `stage`, lädt Odoo 20.0 Community nach
+  `odoo-src/`), `.gitignore`, `AGENTS.md` (Sandbox, Branches, Odoo-Konventionen für `lts_studio`), `CLAUDE.md`
+  (Regeln für den Agenten), `PILOT.md` (neu gefasst).
+- In `gitlatus/latus`: Revert `ee4d560` für `prod` liegt lokal bereit (Push durch André); `64859f9` bleibt im Testzweig.
+- Offen (André): GitHub App nur für `latus-studio`, API-Schlüssel als Secret, Standard-Branch auf `stage`, Branch-Schutz
+  für `Prod` und `stage`.
+- Nicht geprüft: Der Workflow ist noch nicht gelaufen; die YAML-Datei ist nicht maschinell validiert.

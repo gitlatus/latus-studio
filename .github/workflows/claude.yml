@@ -1,0 +1,40 @@
+# Pilot: Claude builds the lts_studio module in the latus-studio sandbox (own Odoo.sh project, Odoo 20.0).
+# Trigger: a comment containing "@claude" on an issue or in a pull request review.
+# Only people with write access to this repository can trigger it (checked by the action).
+# Claude pushes to its own branch (claude/...) based on stage and posts a link to open a pull request.
+# It never merges; Kyle reviews every pull request.
+name: Claude Agent (Pilot)
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+jobs:
+  claude:
+    if: contains(github.event.comment.body, '@claude')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      # Odoo 20.0 Community source, read-only reference for the agent (ignored by git, see .gitignore).
+      - uses: actions/checkout@v6
+        with:
+          repository: odoo/odoo
+          ref: '20.0'
+          path: odoo-src
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          base_branch: stage
+          claude_args: --model claude-opus-5-5 --max-turns 40

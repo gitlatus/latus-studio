@@ -228,3 +228,6 @@ Details in `PILOT.md`.
 - **Fehler gefunden:** Im leeren Formular fehlte das Textfeld «What should work better?»; QWeb lässt ein Element mit
   `t-out` = `None` ganz weg. Kunden hätten keine Anfrage anlegen können (der HTTP-Test postete direkt und merkte es nicht).
   Behoben in 20.0.1.1.1 (`or ''`), dazu Test `test_new_request_form_has_all_fields`. Noch nicht auf Staging geprüft.
+- Nachtrag: Nach dem Push von `087cdf5` hat Odoo.sh auf 20.0.1.1.1 aktualisiert. Im Browser als Testbenutzer A über das
+  Formular eine Anfrage angelegt (id 6, «TEST Browser-Anfrage (Claude Portal-Test)») und eingereicht: Textfeld vorhanden,
+  Anfrage im Status Entwurf, nach «Submit for review» Eingereicht mit Hinweis «Latus has received your request…». Fix bestätigt.

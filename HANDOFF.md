@@ -231,3 +231,13 @@ Details in `PILOT.md`.
 - Nachtrag: Nach dem Push von `087cdf5` hat Odoo.sh auf 20.0.1.1.1 aktualisiert. Im Browser als Testbenutzer A über das
   Formular eine Anfrage angelegt (id 6, «TEST Browser-Anfrage (Claude Portal-Test)») und eingereicht: Textfeld vorhanden,
   Anfrage im Status Entwurf, nach «Submit for review» Eingereicht mit Hinweis «Latus has received your request…». Fix bestätigt.
+
+## Freigabe nur durch Reviewer – 2026-12-02 (`lts_studio` 20.0.1.2.0, Issue 2, Claude-Agent)
+
+- Neue Gruppe «Latus Studio Reviewer» (`security/lts_studio_security.xml`); `base.user_root` und `base.user_admin` sind Mitglied.
+- `project.task.create`/`write` prüfen `lts_studio_state`: `approved` und `rejected` nur für Mitglieder der Gruppe, sonst `UserError`.
+  Geprüft wird `env.user` (der angemeldete Benutzer), auch unter `sudo()`. Einreichen im Portal (`draft` → `submitted`) bleibt möglich.
+- Tests: `tests/test_review_rights.py` (ohne Gruppe nicht freigeben/ablehnen, Reviewer kann beides, Einreichen und «In Review» ohne Gruppe).
+- `de.po` ergänzt. Last: eine Gruppenprüfung (gecachter Aufruf) pro Schreibvorgang mit Statuswert, sonst keine.
+- **Nicht geprüft:** Installation und Tests in Odoo (nur Syntax, XML, Zeilenlänge). Das zeigt der Odoo.sh-Build.
+- Offen: Die Statusleiste im Backend-Formular ist für Nicht-Reviewer weiter bedienbar und zeigt erst beim Speichern die Fehlermeldung.

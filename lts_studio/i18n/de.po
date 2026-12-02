@@ -117,6 +117,16 @@ msgid "Latus Studio"
 msgstr "Latus Studio"
 
 #. module: lts_studio
+#: model:res.groups,comment:lts_studio.group_lts_studio_reviewer
+msgid "Can approve or reject Latus Studio requests."
+msgstr "Kann Latus-Studio-Anfragen freigeben oder ablehnen."
+
+#. module: lts_studio
+#: model:res.groups,name:lts_studio.group_lts_studio_reviewer
+msgid "Latus Studio Reviewer"
+msgstr "Latus Studio Reviewer"
+
+#. module: lts_studio
 #: model:ir.model.fields,help:lts_studio.field_project_task__lts_studio_request
 msgid "Marks this task as a Latus Studio request."
 msgstr "Kennzeichnet diese Aufgabe als Latus-Studio-Anfrage."
@@ -142,6 +152,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
 msgid "No requests yet."
 msgstr "Noch keine Anfragen."
+
+#. module: lts_studio
+#: code:addons/lts_studio/models/project_task.py:0
+msgid "Only Latus Studio reviewers can approve or reject a request."
+msgstr "Nur Latus-Studio-Reviewer können eine Anfrage freigeben oder ablehnen."
 
 #. module: lts_studio
 #: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio

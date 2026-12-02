@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-from odoo import fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 LTS_STUDIO_STATES = [
     ('draft', 'Draft'),
@@ -8,6 +9,8 @@ LTS_STUDIO_STATES = [
     ('approved', 'Approved'),
     ('rejected', 'Rejected'),
 ]
+
+LTS_STUDIO_REVIEW_STATES = ('approved', 'rejected')
 
 
 class ProjectTask(models.Model):
@@ -26,3 +29,18 @@ class ProjectTask(models.Model):
         tracking=True,
         copy=False,
     )
+
+    def _lts_studio_check_reviewer(self, vals_list):
+        """Only reviewers may approve or reject. The check uses the logged-in user, also under sudo()."""
+        if any(vals.get('lts_studio_state') in LTS_STUDIO_REVIEW_STATES for vals in vals_list) \
+                and not self.env.user.has_group('lts_studio.group_lts_studio_reviewer'):
+            raise UserError(_('Only Latus Studio reviewers can approve or reject a request.'))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        self._lts_studio_check_reviewer(vals_list)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self._lts_studio_check_reviewer([vals])
+        return super().write(vals)

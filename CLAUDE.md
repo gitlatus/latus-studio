@@ -15,6 +15,10 @@ Gilt, wenn du über `@claude` in einem Issue oder Pull Request dieses Repositori
 - Odoo läuft im Runner nicht. Prüfe, was ohne Odoo geht (z. B. `python -m py_compile`, XML wohlgeformt), und sage klar,
   dass die Änderung nicht in Odoo installiert oder getestet wurde. Der Odoo.sh-Development-Build deines Branches zeigt das.
 - Schreibe automatische Tests (`tests/`, `TransactionCase` oder `HttpCase`), wenn das Issue Rechte oder Kundentrennung betrifft.
+- In der Beschreibung des Pull Requests (auch im vorausgefüllten Link) steht `Closes #<Issue-Nummer>`. Beim Merge
+  schliesst GitHub dann das Issue, und Odoo setzt die Latus-Studio-Anfrage auf «Umgesetzt».
+- Odoo 20 hat APIs geändert (z. B. `ir.config_parameter.get_str` statt `get_param`). Prüfe Methoden im Quelltext unter
+  `odoo-src/`, bevor du sie verwendest.
 
 Wenn du fertig bist, schreibe einen Kommentar ins Issue (auf Deutsch) mit:
 1. Was du geändert hast und warum (kurz).

@@ -265,3 +265,19 @@ Details in `PILOT.md`.
   Odoo hat Issue #4 in `gitlatus/latus-studio` angelegt und `@claude Bitte umsetzen.` kommentiert; die Anfrage steht auf
   «In Progress» mit Link zum Issue, im Chatter «Approved → In Progress» und «Handed over to the agent: …». Im Portal sieht
   Testbenutzer A «In Progress» und «Latus is implementing your request…». Ergebnis des Agenten-Laufs zu Issue #4 offen.
+
+## Rückmeldung aus GitHub nach Odoo – 2026-12-02 (`lts_studio` 20.0.1.4.0, Claude-Desktop)
+
+- Neuer Status `done` («Umgesetzt», nur Reviewer bzw. Cron). Signal: Das GitHub-Issue der Anfrage ist geschlossen mit
+  `state_reason = completed`. Das passiert beim Merge eines Pull Requests mit `Closes #<Nummer>` in den Standard-Branch
+  `stage` (oder wenn jemand das Issue als erledigt schliesst). Dafür reicht die Leseberechtigung auf Issues des Tokens;
+  kein Webhook, kein öffentlicher Endpunkt.
+- Cron «Latus Studio: check GitHub issues of requests in progress» alle 15 Minuten; Knopf «Check GitHub now» für
+  Reviewer bei Anfragen in Umsetzung (mit Hinweis, wenn das Issue noch offen ist). Fehler von GitHub werden pro Anfrage
+  geloggt und stoppen den Cron nicht. «Nicht geplant» geschlossene Issues ändern nichts.
+- Portal: «Ihre Anfrage ist umgesetzt. Latus meldet sich bei Ihnen wegen des Go-Live.»
+- `CLAUDE.md`: Der Agent schreibt `Closes #<Nummer>` in die Beschreibung des Pull Requests; Hinweis auf geänderte
+  Odoo-20-APIs.
+- Tests `tests/test_github_sync.py` mit simuliertem GitHub (erledigt → Umgesetzt; offen/nicht geplant bleibt; Fehler und
+  fehlender Token stoppen nichts; Knopf nur für Reviewer).
+- Geprüft: Syntax, XML, Zeilenlänge, `de.po`, Muster für die Issue-URL. **Nicht geprüft:** in Odoo.

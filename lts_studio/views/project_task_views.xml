@@ -11,6 +11,9 @@
                         class="btn-primary" groups="lts_studio.group_lts_studio_reviewer"
                         invisible="not lts_studio_request or lts_studio_state != 'approved'"
                         confirm="The request is sent to GitHub and the Claude agent starts working on it. Continue?"/>
+                <button name="action_lts_studio_check_github" type="object" string="Check GitHub now"
+                        groups="lts_studio.group_lts_studio_reviewer"
+                        invisible="not lts_studio_request or lts_studio_state != 'in_progress'"/>
             </xpath>
             <xpath expr="//field[@name='partner_id']" position="after">
                 <field name="lts_studio_request" invisible="1"/>
@@ -65,6 +68,7 @@
                 <filter string="Approved" name="lts_studio_approved" domain="[('lts_studio_state', '=', 'approved')]"/>
                 <filter string="In Progress" name="lts_studio_in_progress"
                         domain="[('lts_studio_state', '=', 'in_progress')]"/>
+                <filter string="Done" name="lts_studio_done" domain="[('lts_studio_state', '=', 'done')]"/>
                 <filter string="Rejected" name="lts_studio_rejected" domain="[('lts_studio_state', '=', 'rejected')]"/>
                 <group>
                     <filter string="Request Status" name="groupby_lts_studio_state"

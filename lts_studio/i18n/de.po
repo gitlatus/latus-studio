@@ -269,6 +269,37 @@ msgid "e.g. Keep an eye on the project budget"
 msgstr "z. B. Projektbudget im Blick behalten"
 
 #. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_form_lts_studio
+msgid "Check GitHub now"
+msgstr "GitHub jetzt prüfen"
+
+#. module: lts_studio
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__done
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
+msgid "Done"
+msgstr "Umgesetzt"
+
+#. module: lts_studio
+#: code:addons/lts_studio/models/project_task.py:0
+msgid "Implemented: the GitHub issue was closed as completed."
+msgstr "Umgesetzt: Das GitHub-Issue wurde als erledigt geschlossen."
+
+#. module: lts_studio
+#: model:ir.actions.server,name:lts_studio.ir_cron_lts_studio_sync_github_ir_actions_server
+msgid "Latus Studio: check GitHub issues of requests in progress"
+msgstr "Latus Studio: GitHub-Issues der Anfragen in Umsetzung prüfen"
+
+#. module: lts_studio
+#: code:addons/lts_studio/models/project_task.py:0
+msgid "The GitHub issue is not closed as completed yet."
+msgstr "Das GitHub-Issue ist noch nicht als erledigt geschlossen."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Your request has been implemented. Latus will contact you about the go-live."
+msgstr "Ihre Anfrage ist umgesetzt. Latus meldet sich bei Ihnen wegen des Go-Live."
+
+#. module: lts_studio
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_project_form_lts_studio
 msgid "e.g. gitlatus/latus-studio"
 msgstr "z. B. gitlatus/latus-studio"

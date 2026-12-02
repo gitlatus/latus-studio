@@ -398,3 +398,9 @@ msgid "The request is sent to GitHub and the Claude agent starts working on it. 
 msgstr ""
 "Die Anfrage wird an GitHub gesendet, und der Claude-Agent beginnt mit der "
 "Umsetzung. Fortfahren?"
+
+#. module: lts_studio
+#: model:ir.model.fields,field_description:lts_studio.field_res_partner__lts_email_secondary
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_partner_form_lts_studio
+msgid "Second Email"
+msgstr "Zweite E-Mail"

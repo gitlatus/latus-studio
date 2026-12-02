@@ -293,3 +293,9 @@ Details in `PILOT.md`.
 - Tests `tests/test_stage_sync.py`. `de.po` ergänzt (auch die Statuswerte des neuen Felds).
 - Einrichtung pro Projekt: in jeder relevanten Phase den passenden Latus-Studio-Status wählen.
 - **Nicht geprüft:** in Odoo.
+
+## Zweites E-Mail-Feld am Kontakt – 2026-12-02 (Claude, Issue #6)
+
+- `lts_studio` 20.0.1.6.0: neues Feld `res.partner.lts_email_secondary` («Zweite E-Mail») direkt unter der E-Mail im Kontaktformular.
+- Geprüft: `py_compile`, XML wohlgeformt. Nicht in Odoo installiert oder getestet (Odoo.sh-Development-Build prüfen).
+- Last: eine zusätzliche Spalte auf `res_partner`, keine Auswirkung auf Ladezeiten.

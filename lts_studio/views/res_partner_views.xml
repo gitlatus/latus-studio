@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_form_lts_studio" model="ir.ui.view">
+        <field name="name">res.partner.form.lts.studio</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email']/.." position="after">
+                <label for="lts_email_secondary" class="d-md-none"/>
+                <div class="d-flex align-items-baseline w-md-50 gap-2">
+                    <i class="oi oi-filled d-none d-md-inline-flex" data-icon="mail" title="Second Email"/>
+                    <field name="lts_email_secondary" widget="email" placeholder="Second Email"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

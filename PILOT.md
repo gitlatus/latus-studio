@@ -92,11 +92,12 @@ Der erste Ansatz lief im Repository `gitlatus/latus`. Stand dort:
 
 ## Bewertungsbogen
 
-Pro Aufgabe eine Zeile. Zeiten in Minuten.
+Pro Aufgabe eine Zeile. Zeiten in Minuten. Nur Läufe des GitHub-Agenten; das Grundgerüst (Issue 1) und die Portal-Kachel hat
+Claude in der Desktop-Sitzung gebaut, sie zählen hier nicht.
 
 | # | Issue | Aufgabe (kurz) | Läufe des Agenten | Kosten (CHF) | Prüfzeit Kyle | Nacharbeit Mensch | Geschätzte Zeit ohne Agent | Konventionen eingehalten? | Odoo.sh-Build grün? | Ergebnis (übernommen / mit Nacharbeit / verworfen) | Bemerkung |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | | | | |
+| 1 | #2 | Freigabe/Ablehnung nur durch Reviewer-Gruppe | 1 Lauf, 6 min (Sonnet 5.5) | Claude-Abo, keine Zusatzkosten | offen | offen | offen | ja (Code-Prüfung Claude) | ja | offen | Commit `144bd5c`. Code-Prüfung Claude: erfüllt das Issue, Tests auch für `sudo()`, keine Blocker. Anmerkungen: Gruppe ohne `privilege_id`, Admin-Mitgliedschaft nicht `noupdate`, Statusleiste zeigt Fehler erst beim Speichern. |
 | 2 | | | | | | | | | | | |
 | 3 | | | | | | | | | | | |
 | 4 | | | | | | | | | | | |

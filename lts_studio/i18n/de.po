@@ -498,3 +498,9 @@ msgstr "Staging – die Änderung kommt direkt auf das Testsystem"
 #: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
 msgid "Latus confirms the choice before the implementation starts."
 msgstr "Latus bestätigt die Wahl, bevor die Umsetzung beginnt."
+
+#. module: lts_studio
+#: model:ir.model.fields,field_description:lts_studio.field_res_partner__lts_birthday
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_partner_form_lts_studio
+msgid "Birthday"
+msgstr "Geburtstag"

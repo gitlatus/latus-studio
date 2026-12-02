@@ -12,6 +12,11 @@
                     <i class="oi oi-filled d-none d-md-inline-flex" data-icon="mail" title="Second Email"/>
                     <field name="lts_email_secondary" widget="email" placeholder="Second Email"/>
                 </div>
+                <label for="lts_birthday" class="d-md-none"/>
+                <div class="d-flex align-items-baseline w-md-50 gap-2">
+                    <i class="oi oi-filled d-none d-md-inline-flex" data-icon="cake" title="Birthday"/>
+                    <field name="lts_birthday" placeholder="Birthday"/>
+                </div>
             </xpath>
         </field>
     </record>

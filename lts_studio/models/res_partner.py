@@ -6,3 +6,4 @@ class ResPartner(models.Model):
     _inherit = 'res.partner'
 
     lts_email_secondary = fields.Char(string='Second Email')
+    lts_birthday = fields.Date(string='Birthday')

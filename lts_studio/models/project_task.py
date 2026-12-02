@@ -61,11 +61,26 @@ class ProjectTask(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         self._lts_studio_check_reviewer(vals_list)
-        return super().create(vals_list)
+        tasks = super().create(vals_list)
+        tasks.filtered('lts_studio_request')._lts_studio_sync_stage()
+        return tasks
 
     def write(self, vals):
         self._lts_studio_check_reviewer([vals])
-        return super().write(vals)
+        result = super().write(vals)
+        if 'lts_studio_state' in vals or 'lts_studio_request' in vals or 'project_id' in vals:
+            self.filtered('lts_studio_request')._lts_studio_sync_stage()
+        return result
+
+    def _lts_studio_sync_stage(self):
+        """Move requests to the project stage mapped to their Latus Studio status (one way: status -> stage).
+
+        Stages without a mapped status are never used; without a matching stage the task stays where it is.
+        """
+        for task in self:
+            stage = task.project_id.type_ids.filtered(lambda s: s.lts_studio_state == task.lts_studio_state)[:1]
+            if stage and task.stage_id != stage:
+                task.stage_id = stage
 
     # ------------------------------------------------------------------
     # Hand-over to the Claude agent (GitHub issue + "@claude" comment)

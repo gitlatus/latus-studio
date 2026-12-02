@@ -33,6 +33,7 @@ msgstr "03 · LATUS"
 
 #. module: lts_studio
 #: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__approved
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task_type__lts_studio_state__approved
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
 msgid "Approved"
 msgstr "Freigegeben"
@@ -68,6 +69,7 @@ msgstr ""
 
 #. module: lts_studio
 #: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__draft
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task_type__lts_studio_state__draft
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
 msgid "Draft"
 msgstr "Entwurf"
@@ -79,6 +81,7 @@ msgstr "So geht es weiter"
 
 #. module: lts_studio
 #: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__in_review
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task_type__lts_studio_state__in_review
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
 msgid "In Review"
 msgstr "In Prüfung"
@@ -121,6 +124,18 @@ msgstr "Latus Studio"
 #: model:res.groups,comment:lts_studio.group_lts_studio_reviewer
 msgid "Can approve or reject Latus Studio requests."
 msgstr "Kann Latus-Studio-Anfragen freigeben oder ablehnen."
+
+#. module: lts_studio
+#: model:ir.model.fields,field_description:lts_studio.field_project_task_type__lts_studio_state
+msgid "Latus Studio Status"
+msgstr "Latus-Studio-Status"
+
+#. module: lts_studio
+#: model:ir.model.fields,help:lts_studio.field_project_task_type__lts_studio_state
+msgid "Latus Studio requests with this status are moved to this stage automatically."
+msgstr ""
+"Latus-Studio-Anfragen mit diesem Status werden automatisch in diese Phase "
+"verschoben."
 
 #. module: lts_studio
 #: model:res.groups,name:lts_studio.group_lts_studio_reviewer
@@ -189,6 +204,7 @@ msgstr "Anfragestatus"
 
 #. module: lts_studio
 #: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__rejected
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task_type__lts_studio_state__rejected
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
 msgid "Rejected"
 msgstr "Abgelehnt"
@@ -233,6 +249,7 @@ msgstr "Zur Prüfung einreichen"
 
 #. module: lts_studio
 #: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__submitted
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task_type__lts_studio_state__submitted
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
 msgid "Submitted"
 msgstr "Eingereicht"
@@ -275,6 +292,7 @@ msgstr "GitHub jetzt prüfen"
 
 #. module: lts_studio
 #: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__done
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task_type__lts_studio_state__done
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
 msgid "Done"
 msgstr "Umgesetzt"
@@ -331,6 +349,7 @@ msgstr "An den Agenten übergeben:"
 
 #. module: lts_studio
 #: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__in_progress
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task_type__lts_studio_state__in_progress
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
 msgid "In Progress"
 msgstr "In Umsetzung"

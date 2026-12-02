@@ -281,3 +281,15 @@ Details in `PILOT.md`.
 - Tests `tests/test_github_sync.py` mit simuliertem GitHub (erledigt → Umgesetzt; offen/nicht geplant bleibt; Fehler und
   fehlender Token stoppen nichts; Knopf nur für Reviewer).
 - Geprüft: Syntax, XML, Zeilenlänge, `de.po`, Muster für die Issue-URL. **Nicht geprüft:** in Odoo.
+
+## Projektphase folgt dem Anfragestatus – 2026-12-02 (`lts_studio` 20.0.1.5.0, Claude-Desktop)
+
+- Anlass: Nach «Umgesetzt» stand die Anfrage in der Projektphase noch auf «New» (`stage_id` und `lts_studio_state`
+  sind getrennt). Entscheid André: Zuordnung an den Projektphasen, nur in eine Richtung (Status → Phase).
+- Neu: Feld «Latus Studio Status» an der Projektphase (`project.task.type`, Formular der Phase). Ändert sich der
+  Anfragestatus (oder das Projekt), verschiebt Odoo die Anfrage in die erste Phase ihres Projekts mit diesem Status.
+  Ohne passende Phase bleibt sie, wo sie ist. Verschieben der Phase (z. B. Kanban) ändert den Anfragestatus nicht;
+  so bleibt die Reviewer-Regel aus Issue #2 wirksam. Normale Aufgaben sind nicht betroffen.
+- Tests `tests/test_stage_sync.py`. `de.po` ergänzt (auch die Statuswerte des neuen Felds).
+- Einrichtung pro Projekt: in jeder relevanten Phase den passenden Latus-Studio-Status wählen.
+- **Nicht geprüft:** in Odoo.

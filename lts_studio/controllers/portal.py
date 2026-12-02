@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from werkzeug.exceptions import NotFound
 
-from odoo import _, http
+from odoo import Command, _, http
 from odoo.http import request
 from odoo.tools import plaintext2html
 from odoo.addons.portal.controllers.portal import CustomerPortal
@@ -47,6 +47,7 @@ class LtsStudioPortal(CustomerPortal):
             'lts_requests': requests_sudo,
             'lts_selected': selected,
             'lts_projects': self._lts_studio_projects(),
+            'lts_target_choice': any(self._lts_studio_projects().mapped('lts_studio_portal_target')),
         })
         return request.render('lts_studio.portal_my_studio', values)
 
@@ -74,13 +75,19 @@ class LtsStudioPortal(CustomerPortal):
                 error=_('Please fill in all fields.') if projects else _('No project is set up for your company yet.'),
             )
 
+        # The customer may only pre-select the target if Latus allows it on the project; prod is never possible.
+        target = post.get('target') if project.lts_studio_portal_target and post.get('target') in ('dev', 'stage') \
+            else 'dev'
         task_sudo = request.env['project.task'].sudo().create({
             'name': title,
+            'lts_studio_target': target,
             'description': plaintext2html(description),
             'project_id': project.id,
             'partner_id': request.env.user.partner_id.id,
             'lts_studio_request': True,
             'lts_studio_state': 'draft',
+            # Never assign the portal user (customer) to the internal task: use the project manager, if any.
+            'user_ids': [Command.set(project.user_id.ids)],
         })
         return request.redirect(f'/my/studio/{task_sudo.id}')
 

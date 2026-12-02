@@ -70,7 +70,30 @@ class TestLtsStudioPortal(HttpCase):
         self.assertEqual(task.lts_studio_state, 'draft')
         self.assertEqual(task.project_id, self.project_a)
         self.assertEqual(task.partner_id, self.user_a.partner_id)
+        self.assertNotIn(self.user_a, task.user_ids, 'The customer must never be assigned to the internal task.')
+        self.assertEqual(task.user_ids, self.project_a.user_id)
 
         self.url_open(f'/my/studio/{task.id}/submit', data={'csrf_token': self.csrf_token()})
         self.env.invalidate_all()
         self.assertEqual(task.lts_studio_state, 'submitted')
+
+    def _create_with_target(self, title, target):
+        self.authenticate(self.user_a.login, self.user_a.login)
+        self.url_open('/my/studio/new', data={
+            'csrf_token': self.csrf_token(), 'title': title, 'description': 'Test', 'target': target,
+        })
+        return self.env['project.task'].search([('name', '=', title)])
+
+    def test_target_choice_only_if_project_allows_it(self):
+        self.assertFalse(self.project_a.lts_studio_portal_target)
+        task = self._create_with_target('Target not allowed', 'stage')
+        self.assertEqual(task.lts_studio_target, 'dev', 'Without the project setting the choice is ignored.')
+
+        self.project_a.lts_studio_portal_target = True
+        self.env.flush_all()
+        page = self.url_open('/my/studio/new')
+        self.assertIn('name="target"', page.text)
+        task = self._create_with_target('Target allowed', 'stage')
+        self.assertEqual(task.lts_studio_target, 'stage')
+        task = self._create_with_target('Target prod', 'prod')
+        self.assertEqual(task.lts_studio_target, 'dev', 'Production can never be chosen.')

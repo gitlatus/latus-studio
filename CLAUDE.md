@@ -15,8 +15,11 @@ Gilt, wenn du über `@claude` in einem Issue oder Pull Request dieses Repositori
 - Odoo läuft im Runner nicht. Prüfe, was ohne Odoo geht (z. B. `python -m py_compile`, XML wohlgeformt), und sage klar,
   dass die Änderung nicht in Odoo installiert oder getestet wurde. Der Odoo.sh-Development-Build deines Branches zeigt das.
 - Schreibe automatische Tests (`tests/`, `TransactionCase` oder `HttpCase`), wenn das Issue Rechte oder Kundentrennung betrifft.
-- In der Beschreibung des Pull Requests (auch im vorausgefüllten Link) steht `Closes #<Issue-Nummer>`. Beim Merge
-  schliesst GitHub dann das Issue, und Odoo setzt die Latus-Studio-Anfrage auf «Umgesetzt».
+- Den Pull Request nach `stage` legt der Workflow nach deinem Lauf selbst an (mit `Closes #<Issue-Nummer>`), und er
+  mergt ihn nur, wenn Latus in Odoo das Ziel «Staging» gewählt hat (`lts-target: stage`). Erstelle keinen eigenen
+  Pull Request. Beim Merge schliesst GitHub das Issue, und Odoo setzt die Anfrage auf «Umgesetzt».
+- Weil eine Änderung mit Ziel «Staging» ohne menschliche Prüfung auf `stage` landen kann: keine Datenmigrationen,
+  keine Änderungen an Rechten und nichts Riskantes ohne ausdrücklichen Auftrag; im Zweifel im Issue nachfragen.
 - Odoo 20 hat APIs geändert (z. B. `ir.config_parameter.get_str` statt `get_param`). Prüfe Methoden im Quelltext unter
   `odoo-src/`, bevor du sie verwendest.
 

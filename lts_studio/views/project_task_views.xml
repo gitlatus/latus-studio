@@ -7,10 +7,16 @@
         <field name="inherit_id" ref="project.view_task_form2"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <button name="action_lts_studio_send_to_agent" type="object" string="Hand over to agent"
+                <button name="action_lts_studio_approve" type="object" string="Approve"
                         class="btn-primary" groups="lts_studio.group_lts_studio_reviewer"
-                        invisible="not lts_studio_request or lts_studio_state != 'approved'"
-                        confirm="The request is sent to GitHub and the Claude agent starts working on it. Continue?"/>
+                        invisible="not lts_studio_request or lts_studio_state not in ('submitted', 'in_review')"/>
+                <button name="action_lts_studio_reject" type="object" string="Reject"
+                        groups="lts_studio.group_lts_studio_reviewer"
+                        invisible="not lts_studio_request or lts_studio_state not in ('submitted', 'in_review')"
+                        confirm="Reject this request? The customer sees the status in the portal."/>
+                <button name="action_lts_studio_open_handover" type="object" string="Hand over to agent"
+                        class="btn-primary" groups="lts_studio.group_lts_studio_reviewer"
+                        invisible="not lts_studio_request or lts_studio_state != 'approved'"/>
                 <button name="action_lts_studio_check_github" type="object" string="Check GitHub now"
                         groups="lts_studio.group_lts_studio_reviewer"
                         invisible="not lts_studio_request or lts_studio_state != 'in_progress'"/>
@@ -18,6 +24,8 @@
             <xpath expr="//field[@name='partner_id']" position="after">
                 <field name="lts_studio_request" invisible="1"/>
                 <field name="lts_studio_state" invisible="not lts_studio_request"/>
+                <field name="lts_studio_target" invisible="not lts_studio_request"
+                       readonly="lts_studio_state in ('in_progress', 'done', 'rejected')"/>
                 <field name="lts_studio_github_issue_url" widget="url" invisible="not lts_studio_github_issue_url"/>
             </xpath>
         </field>
@@ -42,6 +50,7 @@
             <xpath expr="//page[@name='settings']" position="inside">
                 <group string="Latus Studio" name="lts_studio">
                     <field name="lts_studio_github_repo" placeholder="e.g. gitlatus/latus-studio"/>
+                    <field name="lts_studio_portal_target"/>
                 </group>
             </xpath>
         </field>

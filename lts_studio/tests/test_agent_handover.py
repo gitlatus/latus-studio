@@ -46,9 +46,29 @@ class TestLtsStudioAgentHandover(TransactionCase):
         self.assertEqual(issue_call.kwargs['headers']['Authorization'], 'Bearer test-token')
         self.assertEqual(comment_call.args[0],
                          'https://api.github.com/repos/gitlatus/latus-studio/issues/7/comments')
-        self.assertEqual(comment_call.kwargs['json']['body'], '@claude Bitte umsetzen.')
+        self.assertEqual(comment_call.kwargs['json']['body'], '@claude Bitte umsetzen.\n\nlts-target: dev')
         self.assertEqual(self.task.lts_studio_state, 'in_progress')
         self.assertEqual(self.task.lts_studio_github_issue_url, issue['html_url'])
+
+    def test_dialog_sets_target_and_hands_over(self):
+        action = self.task.with_user(self.reviewer).action_lts_studio_open_handover()
+        self.assertEqual(action['res_model'], 'lts.studio.handover')
+        self.assertEqual(action['context']['default_target'], 'dev')
+        dialog = self.env['lts.studio.handover'].with_user(self.reviewer).create({
+            'task_id': self.task.id, 'target': 'stage'})
+        issue = {'number': 8, 'html_url': 'https://github.com/gitlatus/latus-studio/issues/8'}
+        with patch(POST, side_effect=[_response(201, issue), _response(201, {'id': 1})]) as post:
+            dialog.action_confirm()
+        self.assertEqual(self.task.lts_studio_target, 'stage')
+        self.assertIn('lts-target: stage', post.call_args_list[1].kwargs['json']['body'])
+        self.assertEqual(self.task.lts_studio_state, 'in_progress')
+
+    def test_dialog_only_for_reviewers_and_approved_requests(self):
+        with self.assertRaises(UserError):
+            self.task.with_user(self.project_user).action_lts_studio_open_handover()
+        self.task.lts_studio_state = 'submitted'
+        with self.assertRaises(UserError):
+            self.task.with_user(self.reviewer).action_lts_studio_open_handover()
 
     def test_only_reviewers_can_hand_over(self):
         with patch(POST) as post, self.assertRaises(UserError):

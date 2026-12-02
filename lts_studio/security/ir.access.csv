@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_lts_studio_handover_reviewer,lts.studio.handover.reviewer,lts.studio.handover,lts_studio.group_lts_studio_reviewer,crud,

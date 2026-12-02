@@ -1,8 +1,9 @@
 # Pilot: Claude builds the lts_studio module in the latus-studio sandbox (own Odoo.sh project, Odoo 20.0).
 # Trigger: a comment containing "@claude" on an issue or in a pull request review.
 # Only people with write access to this repository can trigger it (checked by the action).
-# Claude pushes to its own branch (claude/...) based on stage and posts a link to open a pull request.
-# It never merges; Kyle reviews every pull request.
+# Claude pushes to its own branch (claude/...) based on stage. Afterwards this workflow opens a pull request into
+# stage ("Closes #N"). Only if Latus chose the target "stage" in Odoo (comment line "lts-target: stage", written with
+# Latus' token) is it merged automatically; otherwise Kyle reviews and merges. Prod is never a target.
 name: Claude Agent (Pilot)
 
 on:
@@ -42,3 +43,30 @@ jobs:
           claude_args: --max-turns 40
           # Pilot only: show Claude's output (including error messages) in the job log. Remove after the pilot.
           show_full_output: true
+      # Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+      - name: Open pull request into stage, merge it if the target is stage
+        if: github.event.issue.pull_request == null
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          BRANCH=$(gh api "repos/$REPO/git/matching-refs/heads/claude/issue-$ISSUE-" --jq '.[].ref' \
+            | sed 's#refs/heads/##' | sort | tail -n 1)
+          if [ -z "$BRANCH" ]; then
+            echo "The agent pushed no branch for issue #$ISSUE (e.g. it asked a question). Nothing to do."
+            exit 0
+          fi
+          PR=$(gh pr list --repo "$REPO" --head "$BRANCH" --base stage --state open --json number --jq '.[0].number')
+          if [ -z "$PR" ]; then
+            TITLE=$(gh issue view "$ISSUE" --repo "$REPO" --json title --jq .title)
+            gh pr create --repo "$REPO" --base stage --head "$BRANCH" --title "$TITLE" \
+              --body "Closes #$ISSUE"$'\n\n'"Created automatically after the Claude agent's run."
+            PR=$(gh pr list --repo "$REPO" --head "$BRANCH" --base stage --state open --json number --jq '.[0].number')
+          fi
+          TARGET=$(gh issue view "$ISSUE" --repo "$REPO" --json comments \
+            --jq '[.comments[].body | capture("lts-target: (?<t>[a-z]+)").t] | last // "dev"')
+          echo "Branch $BRANCH, pull request #$PR, target $TARGET"
+          if [ "$TARGET" = "stage" ]; then
+            gh pr merge "$PR" --repo "$REPO" --merge --delete-branch
+          fi

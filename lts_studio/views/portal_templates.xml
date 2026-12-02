@@ -80,6 +80,28 @@
                                         Please do not enter passwords or other confidential data.
                                     </div>
                                 </div>
+                                <div t-if="lts_target_choice" class="mb-3">
+                                    <div class="form-label">Where should the change go first?</div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="target" value="dev"
+                                               id="lts_target_dev"
+                                               t-att-checked="form_values.get('target') != 'stage'"/>
+                                        <label class="form-check-label" for="lts_target_dev">
+                                            Development – Latus reviews the change before it goes to staging
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="target" value="stage"
+                                               id="lts_target_stage"
+                                               t-att-checked="form_values.get('target') == 'stage'"/>
+                                        <label class="form-check-label" for="lts_target_stage">
+                                            Staging – the change goes to the staging system right away
+                                        </label>
+                                    </div>
+                                    <div class="form-text">
+                                        Latus confirms the choice before the implementation starts.
+                                    </div>
+                                </div>
                                 <button type="submit" class="btn btn-primary">Save</button>
                                 <a href="/my/studio" class="btn btn-link">Cancel</a>
                             </form>
@@ -99,6 +121,9 @@
                                         <p class="text-uppercase small fw-bold text-primary mb-1">Your request</p>
                                         <h2 class="h4 mb-1" t-out="lts_selected.name"/>
                                         <small class="text-muted" t-out="lts_selected.project_id.name"/>
+                                        <small t-if="lts_target_choice" class="text-muted">
+                                            · <span t-field="lts_selected.lts_studio_target"/>
+                                        </small>
                                     </div>
                                     <span class="badge rounded-pill text-bg-light border"
                                           t-field="lts_selected.lts_studio_state"/>

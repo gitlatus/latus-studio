@@ -28,6 +28,12 @@ LTS_STUDIO_GITHUB_API = 'https://api.github.com'
 LTS_STUDIO_TOKEN_PARAM = 'lts_studio.github_token'
 LTS_STUDIO_AGENT_COMMENT = '@claude Bitte umsetzen.'
 
+# Where the agent's change ends up. Prod is deliberately never an option: only Latus deploys to production.
+LTS_STUDIO_TARGETS = [
+    ('dev', 'Development branch (review via pull request)'),
+    ('stage', 'Staging (merged automatically)'),
+]
+
 
 class ProjectTask(models.Model):
     _inherit = 'project.task'
@@ -50,6 +56,16 @@ class ProjectTask(models.Model):
         readonly=True,
         copy=False,
         help='Issue created when the request was handed over to the agent.',
+    )
+    lts_studio_target = fields.Selection(
+        selection=LTS_STUDIO_TARGETS,
+        string='Target',
+        default='dev',
+        required=True,
+        tracking=True,
+        copy=False,
+        help='Development: the agent works on its own branch and opens a pull request for review. '
+             'Staging: the pull request is merged into stage automatically. Production is never a target.',
     )
 
     def _lts_studio_check_reviewer(self, vals_list):
@@ -118,10 +134,42 @@ class ProjectTask(models.Model):
         link = f'{self.get_base_url()}/mail/view?model=project.task&res_id={self.id}'
         description = html2plaintext(self.description or '').strip() or '-'
         return (
-            f'Anfrage aus Latus Studio (Odoo-Aufgabe {self.id}, Projekt «{self.project_id.name}»).\n\n'
+            f'Anfrage aus Latus Studio (Odoo-Aufgabe {self.id}, Projekt «{self.project_id.name}», '
+            f'Ziel: {self.lts_studio_target}).\n\n'
             f'## Beschreibung\n\n{description}\n\n'
             f'---\nOdoo: {link}\n'
         )
+
+    def _lts_studio_review(self, state):
+        """Approve or reject submitted requests. The reviewer check in write() applies as well."""
+        if not self.env.user.has_group('lts_studio.group_lts_studio_reviewer'):
+            raise UserError(_('Only Latus Studio reviewers can approve, reject or hand over a request.'))
+        if any(not task.lts_studio_request or task.lts_studio_state not in ('submitted', 'in_review') for task in self):
+            raise UserError(_('Only submitted requests can be approved or rejected.'))
+        self.write({'lts_studio_state': state})
+        return True
+
+    def action_lts_studio_approve(self):
+        return self._lts_studio_review('approved')
+
+    def action_lts_studio_reject(self):
+        return self._lts_studio_review('rejected')
+
+    def action_lts_studio_open_handover(self):
+        """Ask the reviewer for the target before handing the request over to the agent."""
+        self.ensure_one()
+        if not self.env.user.has_group('lts_studio.group_lts_studio_reviewer'):
+            raise UserError(_('Only Latus Studio reviewers can approve, reject or hand over a request.'))
+        if not self.lts_studio_request or self.lts_studio_state != 'approved':
+            raise UserError(_('Only approved requests can be handed over to the agent.'))
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Hand over to agent'),
+            'res_model': 'lts.studio.handover',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_task_id': self.id, 'default_target': self.lts_studio_target},
+        }
 
     def action_lts_studio_send_to_agent(self):
         """Create a GitHub issue for this approved request and ask the Claude agent to implement it."""
@@ -142,7 +190,8 @@ class ProjectTask(models.Model):
             'body': self._lts_studio_issue_body(),
         })
         self._lts_studio_github_post(token, f'/repos/{repo}/issues/{issue["number"]}/comments', {
-            'body': LTS_STUDIO_AGENT_COMMENT,
+            # The workflow reads the target from this comment (written with Latus' token, never by customers).
+            'body': f'{LTS_STUDIO_AGENT_COMMENT}\n\nlts-target: {self.lts_studio_target}',
         })
         self.write({
             'lts_studio_github_issue_url': issue['html_url'],

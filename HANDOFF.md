@@ -299,3 +299,37 @@ Details in `PILOT.md`.
 - `lts_studio` 20.0.1.6.0: neues Feld `res.partner.lts_email_secondary` («Zweite E-Mail») direkt unter der E-Mail im Kontaktformular.
 - Geprüft: `py_compile`, XML wohlgeformt. Nicht in Odoo installiert oder getestet (Odoo.sh-Development-Build prüfen).
 - Last: eine zusätzliche Spalte auf `res_partner`, keine Auswirkung auf Ladezeiten.
+
+## Zuständige und Freigabe-Knöpfe – 2026-12-02 (`lts_studio` 20.0.1.7.0, Claude-Desktop)
+
+- Stand davor: Issue #6 (zweites E-Mail-Feld am Kontakt, `lts_email_secondary`) vom Agenten umgesetzt, PR #7 nach
+  `stage` gemergt (20.0.1.6.0). Hinweis: Kundenanpassungen gehören später ins Repository des Kunden, nicht in `lts_studio`.
+- **Fehler behoben:** Im Portal angelegte Anfragen hatten den Portalbenutzer (Kunden) als Zuständigen (betroffen auf
+  Staging: Anfragen 9, 10, 11). Der Controller setzt `user_ids` jetzt ausdrücklich auf den Projektverantwortlichen bzw.
+  leer. Test in `tests/test_portal.py`.
+- **Neu:** Knöpfe «Freigeben» und «Ablehnen» (mit Rückfrage) im Kopf der Anfrage, nur für Reviewer, nur bei «Eingereicht»
+  oder «In Prüfung». Test in `tests/test_review_rights.py`.
+- **Nicht geprüft:** in Odoo. Die drei bestehenden Anfragen auf Staging behalten den Portalbenutzer, bis man ihn entfernt.
+
+## Ziel der Umsetzung wählbar: Entwicklung oder Staging – 2026-12-02 (`lts_studio` 20.0.1.8.0, Claude-Desktop)
+
+- Wunsch André: Beim Übergeben wählen, wohin die Änderung geht; Prod nie wählbar; Kunden dürfen im Portal vorwählen,
+  wenn Latus das am Projekt erlaubt.
+- Feld «Ziel» an der Anfrage (`lts_studio_target`): **Entwicklungs-Branch** (Standard; Pull Request zur Prüfung) oder
+  **Staging** (Pull Request wird automatisch nach `stage` gemergt). Prod gibt es als Wert nicht, weder in Odoo noch im
+  Workflow.
+- «Hand over to agent» öffnet jetzt einen Dialog (`lts.studio.handover`, nur Reviewer) mit dem Ziel, vorbelegt mit der
+  Wahl der Anfrage. Odoo schreibt das Ziel als Zeile `lts-target: dev|stage` in den `@claude`-Kommentar (mit Latus'
+  Token; Kunden haben keinen GitHub-Zugang).
+- Projekt → Settings → Latus Studio: Checkbox «Customers Choose Target in Portal». Nur dann zeigt das Portal die Wahl;
+  der Controller übernimmt sie nur bei erlaubtem Projekt und nur `dev`/`stage`.
+- Workflow: Nach dem Agenten legt ein Schritt den Pull Request nach `stage` mit `Closes #N` an (falls der Agent etwas
+  gepusht hat) und mergt ihn nur bei `lts-target: stage`. Braucht in GitHub: Settings → Actions → General →
+  «Allow GitHub Actions to create and approve pull requests». Ein Branch-Schutz mit Pflicht-Freigabe auf `stage`
+  verhindert den automatischen Merge (der Schritt schlägt dann sichtbar fehl).
+- `CLAUDE.md`: Agent erstellt keinen eigenen Pull Request mehr; bei möglichem Ziel «Staging» nichts Riskantes ohne Auftrag.
+- Zugriffsrechte im Odoo-20-Format `security/ir.access.csv` (Spalten `id,name,model_id,group_id/id,operation,domain`).
+- **Risiko «Staging»:** Ohne Prüfung durch Kyle und ohne vorher gelaufene Tests auf `stage`. Für Kundenanfragen
+  vorerst nur in Ausnahmefällen.
+- Tests: Dialog und Ziel im Kommentar (`test_agent_handover.py`), Portal-Wahl nur bei erlaubtem Projekt, Prod nie
+  (`test_portal.py`). **Nicht geprüft:** in Odoo und der neue Workflow-Schritt auf GitHub.

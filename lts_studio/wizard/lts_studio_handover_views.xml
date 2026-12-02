@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_lts_studio_handover_form" model="ir.ui.view">
+        <field name="name">lts.studio.handover.form</field>
+        <field name="model">lts.studio.handover</field>
+        <field name="arch" type="xml">
+            <form string="Hand over to agent">
+                <p>The request is sent to GitHub and the Claude agent starts working on it.</p>
+                <group>
+                    <field name="task_id" readonly="1"/>
+                    <field name="target" widget="radio"/>
+                </group>
+                <p class="text-muted">
+                    Development: the agent works on its own branch and opens a pull request for review.
+                    Staging: the change is merged into stage automatically, without review.
+                    Production is never a target.
+                </p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Hand over" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -36,6 +36,28 @@ class TestLtsStudioReviewRights(TransactionCase):
                     })
         self.assertEqual(task.lts_studio_state, 'draft')
 
+    def test_approve_and_reject_buttons(self):
+        approved = self._new_request(self.reviewer)
+        approved.write({'lts_studio_state': 'submitted'})
+        approved.action_lts_studio_approve()
+        self.assertEqual(approved.lts_studio_state, 'approved')
+
+        rejected = self._new_request(self.reviewer)
+        rejected.write({'lts_studio_state': 'in_review'})
+        rejected.action_lts_studio_reject()
+        self.assertEqual(rejected.lts_studio_state, 'rejected')
+
+        draft = self._new_request(self.reviewer)
+        with self.assertRaises(UserError):
+            draft.action_lts_studio_approve()
+
+        submitted = self._new_request(self.project_user)
+        submitted.write({'lts_studio_state': 'submitted'})
+        for action in ('action_lts_studio_approve', 'action_lts_studio_reject'):
+            with self.subTest(action=action), self.assertRaises(UserError):
+                getattr(submitted, action)()
+        self.assertEqual(submitted.lts_studio_state, 'submitted')
+
     def test_reviewer_can_approve_and_reject(self):
         task = self._new_request(self.reviewer)
         task.write({'lts_studio_state': 'approved'})

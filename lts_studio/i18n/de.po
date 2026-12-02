@@ -40,6 +40,7 @@ msgstr "Freigegeben"
 
 #. module: lts_studio
 #: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_lts_studio_handover_form
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -339,6 +340,8 @@ msgstr "GitHub-Repository"
 
 #. module: lts_studio
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_task_form_lts_studio
+#: code:addons/lts_studio/models/project_task.py:0
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_lts_studio_handover_form
 msgid "Hand over to agent"
 msgstr "An Agent übergeben"
 
@@ -393,14 +396,105 @@ msgid "The GitHub token is missing (system parameter %s)."
 msgstr "Der GitHub-Token fehlt (Systemparameter %s)."
 
 #. module: lts_studio
-#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_form_lts_studio
-msgid "The request is sent to GitHub and the Claude agent starts working on it. Continue?"
-msgstr ""
-"Die Anfrage wird an GitHub gesendet, und der Claude-Agent beginnt mit der "
-"Umsetzung. Fortfahren?"
-
-#. module: lts_studio
 #: model:ir.model.fields,field_description:lts_studio.field_res_partner__lts_email_secondary
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_partner_form_lts_studio
 msgid "Second Email"
 msgstr "Zweite E-Mail"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_form_lts_studio
+msgid "Approve"
+msgstr "Freigeben"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_form_lts_studio
+msgid "Reject"
+msgstr "Ablehnen"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_form_lts_studio
+msgid "Reject this request? The customer sees the status in the portal."
+msgstr "Diese Anfrage ablehnen? Der Kunde sieht den Status im Portal."
+
+#. module: lts_studio
+#: code:addons/lts_studio/models/project_task.py:0
+msgid "Only submitted requests can be approved or rejected."
+msgstr "Nur eingereichte Anfragen können freigegeben oder abgelehnt werden."
+
+#. module: lts_studio
+#: model:ir.model.fields,field_description:lts_studio.field_project_task__lts_studio_target
+#: model:ir.model.fields,field_description:lts_studio.field_lts_studio_handover__target
+msgid "Target"
+msgstr "Ziel"
+
+#. module: lts_studio
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_target__dev
+#: model:ir.model.fields.selection,name:lts_studio.selection__lts_studio_handover__target__dev
+msgid "Development branch (review via pull request)"
+msgstr "Entwicklungs-Branch (Prüfung per Pull Request)"
+
+#. module: lts_studio
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_target__stage
+#: model:ir.model.fields.selection,name:lts_studio.selection__lts_studio_handover__target__stage
+msgid "Staging (merged automatically)"
+msgstr "Staging (automatisch übernommen)"
+
+#. module: lts_studio
+#: model:ir.model.fields,help:lts_studio.field_project_task__lts_studio_target
+msgid "Development: the agent works on its own branch and opens a pull request for review. Staging: the pull request is merged into stage automatically. Production is never a target."
+msgstr "Entwicklung: Der Agent arbeitet auf einem eigenen Branch und eröffnet einen Pull Request zur Prüfung. Staging: Der Pull Request wird automatisch nach stage übernommen. Produktion ist nie ein Ziel."
+
+#. module: lts_studio
+#: model:ir.model.fields,field_description:lts_studio.field_project_project__lts_studio_portal_target
+msgid "Customers Choose Target in Portal"
+msgstr "Kunden wählen das Ziel im Portal"
+
+#. module: lts_studio
+#: model:ir.model.fields,help:lts_studio.field_project_project__lts_studio_portal_target
+msgid "If set, customers can pre-select the target (development branch or staging) when they create a request in the portal. Latus confirms or changes it when handing the request over to the agent."
+msgstr "Wenn gesetzt, können Kunden beim Anlegen einer Anfrage im Portal das Ziel vorwählen (Entwicklungs-Branch oder Staging). Latus bestätigt oder ändert es bei der Übergabe an den Agenten."
+
+#. module: lts_studio
+#: model:ir.model,name:lts_studio.model_lts_studio_handover
+msgid "Latus Studio: hand a request over to the agent"
+msgstr "Latus Studio: Anfrage an den Agenten übergeben"
+
+#. module: lts_studio
+#: model:ir.model.fields,field_description:lts_studio.field_lts_studio_handover__task_id
+msgid "Request"
+msgstr "Anfrage"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_lts_studio_handover_form
+msgid "The request is sent to GitHub and the Claude agent starts working on it."
+msgstr "Die Anfrage wird an GitHub gesendet, und der Claude-Agent beginnt mit der Umsetzung."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_lts_studio_handover_form
+msgid "Development: the agent works on its own branch and opens a pull request for review. Staging: the change is merged into stage automatically, without review. Production is never a target."
+msgstr "Entwicklung: Der Agent arbeitet auf einem eigenen Branch und eröffnet einen Pull Request zur Prüfung. Staging: Die Änderung wird automatisch und ohne Prüfung nach stage übernommen. Produktion ist nie ein Ziel."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_lts_studio_handover_form
+msgid "Hand over"
+msgstr "Übergeben"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Where should the change go first?"
+msgstr "Wohin soll die Änderung zuerst?"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Development – Latus reviews the change before it goes to staging"
+msgstr "Entwicklung – Latus prüft die Änderung, bevor sie auf das Testsystem kommt"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Staging – the change goes to the staging system right away"
+msgstr "Staging – die Änderung kommt direkt auf das Testsystem"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Latus confirms the choice before the implementation starts."
+msgstr "Latus bestätigt die Wahl, bevor die Umsetzung beginnt."

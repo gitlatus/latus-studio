@@ -293,3 +293,9 @@ Details in `PILOT.md`.
 - Tests `tests/test_stage_sync.py`. `de.po` ergänzt (auch die Statuswerte des neuen Felds).
 - Einrichtung pro Projekt: in jeder relevanten Phase den passenden Latus-Studio-Status wählen.
 - **Nicht geprüft:** in Odoo.
+
+## Feld «Kundennummer» am Kontakt – 2026-12-02 (`lts_studio` 20.0.1.6.0, Claude-Agent, Issue #5)
+
+- Neues Textfeld `lts_customer_number` («Kundennummer») an `res.partner`, im Kontaktformular unter «Reference» (Reiter
+  «Sales & Purchase», Gruppe «Misc»). Nicht kopierbar, keine Zugriffsrechte nötig (erbt die des Kontakts). `de.po` ergänzt.
+- Kaum Last: eine Spalte ohne Index. **Nicht geprüft:** in Odoo (nur Syntax und XML).

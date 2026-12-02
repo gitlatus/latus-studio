@@ -6,9 +6,29 @@
         <field name="model">project.task</field>
         <field name="inherit_id" ref="project.view_task_form2"/>
         <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_lts_studio_send_to_agent" type="object" string="Hand over to agent"
+                        class="btn-primary" groups="lts_studio.group_lts_studio_reviewer"
+                        invisible="not lts_studio_request or lts_studio_state != 'approved'"
+                        confirm="The request is sent to GitHub and the Claude agent starts working on it. Continue?"/>
+            </xpath>
             <xpath expr="//field[@name='partner_id']" position="after">
                 <field name="lts_studio_request" invisible="1"/>
                 <field name="lts_studio_state" invisible="not lts_studio_request"/>
+                <field name="lts_studio_github_issue_url" widget="url" invisible="not lts_studio_github_issue_url"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_form_lts_studio" model="ir.ui.view">
+        <field name="name">project.project.form.lts.studio</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='settings']" position="inside">
+                <group string="Latus Studio" name="lts_studio">
+                    <field name="lts_studio_github_repo" placeholder="e.g. gitlatus/latus-studio"/>
+                </group>
             </xpath>
         </field>
     </record>
@@ -43,6 +63,8 @@
                 <filter string="In Review" name="lts_studio_in_review"
                         domain="[('lts_studio_state', '=', 'in_review')]"/>
                 <filter string="Approved" name="lts_studio_approved" domain="[('lts_studio_state', '=', 'approved')]"/>
+                <filter string="In Progress" name="lts_studio_in_progress"
+                        domain="[('lts_studio_state', '=', 'in_progress')]"/>
                 <filter string="Rejected" name="lts_studio_rejected" domain="[('lts_studio_state', '=', 'rejected')]"/>
                 <group>
                     <filter string="Request Status" name="groupby_lts_studio_state"

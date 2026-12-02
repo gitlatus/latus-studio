@@ -113,6 +113,7 @@ msgstr "Latus prüft die Umsetzung vor dem Go-Live."
 #: model:portal.entry,name:lts_studio.portal_entry_lts_studio
 #: model_terms:ir.ui.view,arch_db:lts_studio.portal_breadcrumbs_lts_studio
 #: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_project_form_lts_studio
 msgid "Latus Studio"
 msgstr "Latus Studio"
 
@@ -155,8 +156,10 @@ msgstr "Noch keine Anfragen."
 
 #. module: lts_studio
 #: code:addons/lts_studio/models/project_task.py:0
-msgid "Only Latus Studio reviewers can approve or reject a request."
-msgstr "Nur Latus-Studio-Reviewer können eine Anfrage freigeben oder ablehnen."
+msgid "Only Latus Studio reviewers can approve, reject or hand over a request."
+msgstr ""
+"Nur Latus-Studio-Reviewer können eine Anfrage freigeben, ablehnen oder an "
+"den Agenten übergeben."
 
 #. module: lts_studio
 #: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
@@ -264,3 +267,84 @@ msgstr "Ihre Anfragen"
 #: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
 msgid "e.g. Keep an eye on the project budget"
 msgstr "z. B. Projektbudget im Blick behalten"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_project_form_lts_studio
+msgid "e.g. gitlatus/latus-studio"
+msgstr "z. B. gitlatus/latus-studio"
+
+#. module: lts_studio
+#: model:ir.model.fields,field_description:lts_studio.field_project_task__lts_studio_github_issue_url
+msgid "GitHub Issue"
+msgstr "GitHub-Issue"
+
+#. module: lts_studio
+#: code:addons/lts_studio/models/project_task.py:0
+msgid "GitHub refused the request (%(status)s): %(message)s"
+msgstr "GitHub hat die Anfrage abgelehnt (%(status)s): %(message)s"
+
+#. module: lts_studio
+#: model:ir.model.fields,field_description:lts_studio.field_project_project__lts_studio_github_repo
+msgid "GitHub Repository"
+msgstr "GitHub-Repository"
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_form_lts_studio
+msgid "Hand over to agent"
+msgstr "An Agent übergeben"
+
+#. module: lts_studio
+#: code:addons/lts_studio/models/project_task.py:0
+msgid "Handed over to the agent:"
+msgstr "An den Agenten übergeben:"
+
+#. module: lts_studio
+#: model:ir.model.fields.selection,name:lts_studio.selection__project_task__lts_studio_state__in_progress
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_search_lts_studio
+msgid "In Progress"
+msgstr "In Umsetzung"
+
+#. module: lts_studio
+#: model:ir.model.fields,help:lts_studio.field_project_task__lts_studio_github_issue_url
+msgid "Issue created when the request was handed over to the agent."
+msgstr "Issue, das bei der Übergabe an den Agenten angelegt wurde."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.portal_my_studio
+msgid "Latus is implementing your request. You will be informed before go-live."
+msgstr "Latus setzt Ihre Anfrage um. Vor dem Go-Live werden Sie informiert."
+
+#. module: lts_studio
+#: code:addons/lts_studio/models/project_task.py:0
+msgid "Only approved requests can be handed over to the agent."
+msgstr "Nur freigegebene Anfragen können an den Agenten übergeben werden."
+
+#. module: lts_studio
+#: model:ir.model.fields,help:lts_studio.field_project_project__lts_studio_github_repo
+msgid ""
+"Repository for Latus Studio requests of this project, as owner/name, e.g. "
+"gitlatus/latus-studio."
+msgstr ""
+"Repository für Latus-Studio-Anfragen dieses Projekts, als Besitzer/Name, z. "
+"B. gitlatus/latus-studio."
+
+#. module: lts_studio
+#: code:addons/lts_studio/models/project_task.py:0
+msgid ""
+"Set the GitHub repository on the project first (Project > Settings > Latus "
+"Studio)."
+msgstr ""
+"Bitte zuerst das GitHub-Repository am Projekt hinterlegen (Projekt > "
+"Einstellungen > Latus Studio)."
+
+#. module: lts_studio
+#: code:addons/lts_studio/models/project_task.py:0
+msgid "The GitHub token is missing (system parameter %s)."
+msgstr "Der GitHub-Token fehlt (Systemparameter %s)."
+
+#. module: lts_studio
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_task_form_lts_studio
+msgid "The request is sent to GitHub and the Claude agent starts working on it. Continue?"
+msgstr ""
+"Die Anfrage wird an GitHub gesendet, und der Claude-Agent beginnt mit der "
+"Umsetzung. Fortfahren?"

@@ -145,6 +145,10 @@
                                        class="text-success small mb-0">
                                         Latus has received your request and will get back to you.
                                     </p>
+                                    <p t-elif="lts_selected.lts_studio_state == 'in_progress'"
+                                       class="text-success small mb-0">
+                                        Latus is implementing your request. You will be informed before go-live.
+                                    </p>
                                 </div>
                             </t>
                         </div>

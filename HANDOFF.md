@@ -241,3 +241,17 @@ Details in `PILOT.md`.
 - `de.po` ergänzt. Last: eine Gruppenprüfung (gecachter Aufruf) pro Schreibvorgang mit Statuswert, sonst keine.
 - **Nicht geprüft:** Installation und Tests in Odoo (nur Syntax, XML, Zeilenlänge). Das zeigt der Odoo.sh-Build.
 - Offen: Die Statusleiste im Backend-Formular ist für Nicht-Reviewer weiter bedienbar und zeigt erst beim Speichern die Fehlermeldung.
+
+## Übergabe aus Odoo an den Agenten – 2026-12-02 (`lts_studio` 20.0.1.3.0, Claude-Desktop)
+
+- Entscheid André: eigener Knopf statt automatisch beim Freigeben; fein abgestufter Token (nur Issues, nur `latus-studio`);
+  vorerst keine Rückmeldung des Pull-Request-Status.
+- Neu: Feld `lts_studio_github_repo` am Projekt (Reiter Settings), Status `in_progress` («In Umsetzung», nur Reviewer),
+  Feld `lts_studio_github_issue_url`, Knopf «Hand over to agent» (nur Reviewer, nur bei «Freigegeben», mit Rückfrage).
+  Der Knopf legt über die GitHub-API ein Issue an (Titel, Beschreibung als Text, Link zurück nach Odoo) und kommentiert
+  `@claude Bitte umsetzen.`; Token aus Systemparameter `lts_studio.github_token`. Portal zeigt «Latus setzt Ihre Anfrage um».
+- Tests `tests/test_agent_handover.py` mit simuliertem GitHub-Aufruf: Issue und Kommentar mit richtigen URLs und Token,
+  nur Reviewer, nur freigegebene Anfragen, fehlendes Repository/Token, GitHub-Fehler lässt Status «Freigegeben».
+- Geprüft: Syntax, XML, Zeilenlänge, `de.po` vollständig. **Nicht geprüft:** Installation, Tests und echter Aufruf in Odoo.
+- Bekannte Lücke: Scheitert der Kommentar nach angelegtem Issue, bleibt das Issue auf GitHub ohne Verknüpfung in Odoo
+  (Odoo rollt zurück). Selten; bei Bedarf später abfangen.

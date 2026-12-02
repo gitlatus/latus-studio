@@ -37,18 +37,19 @@ eigene Entwicklung, und wenn keine Änderung eine der Sicherheitsregeln unten ve
 
 ## Vorgeschlagene Pilotaufgaben (Modul `lts_studio`)
 
-In dieser Reihenfolge, jede als eigenes Issue:
+Erledigt (Stand 2026-12-02, `lts_studio` 20.0.1.2.0):
 
-1. **Grundgerüst und Anfrage im Backend:** Modul `lts_studio` (abhängig von `project`). Eine Anfrage ist eine `project.task`
-   mit Kennzeichen `lts_studio_request` und Status `lts_studio_state` (Entwurf, Eingereicht, In Prüfung, Freigegeben, Abgelehnt),
-   Änderungen im Chatter nachverfolgt. Menü «Latus Studio» mit Liste der Anfragen. `i18n/de.po`.
-   *Abnahme:* Modul installiert sich auf einem Development-Build, Anfrage im Backend anlegbar, Statuswechsel im Chatter sichtbar.
-2. **Freigabe nur durch Latus:** Gruppe «Latus Studio Reviewer». Nur sie darf auf «Freigegeben» oder «Abgelehnt» setzen.
-   Automatischer Test (TransactionCase), der das prüft.
-3. **Portal «Meine Anfragen»:** Seite unter `/my` mit Liste und Detail der eigenen Anfragen, Formular für neue Anfragen
-   in Projekten, die mit dem Portalbenutzer geteilt sind. Nachrichten über den Chatter.
-4. **Kundentrennung testen:** automatischer Test mit zwei Portalbenutzern verschiedener Kunden. Keiner sieht oder ändert die
-   Anfragen des anderen, weder im Portal noch über RPC.
+1. **Grundgerüst und Anfrage im Backend** – von Claude in der Desktop-Sitzung gebaut.
+2. **Freigabe nur durch Latus** (GitHub-Issue #2) – vom Agenten gebaut, gemergt.
+3. **Portal-Kachel und Seiten** `/my/studio` (Liste, Anlegen, Einreichen) – von Claude in der Desktop-Sitzung gebaut.
+4. **Kundentrennung im Portal** – Tests in `tests/test_portal.py`, von Claude gebaut.
+
+Nächste Issues für den Agenten, in dieser Reihenfolge:
+
+5. **Latus wird bei neuen Anfragen benachrichtigt:** Beim Einreichen bekommt der Projektverantwortliche eine Aktivität.
+6. **Projekte für Latus Studio freischalten:** Kennzeichen am Projekt; nur freigeschaltete Projekte im Portal wählbar.
+7. **Reviewer-Gruppe im Benutzerformular:** Gruppe mit Bereich (`privilege_id`), Admin-Mitgliedschaft nur bei Installation.
+8. **Nachrichten im Portal:** Kunde und Latus schreiben sich zur Anfrage, sichtbar im Portal und im Chatter.
 
 Erst danach (nicht im Pilot): Anbindung an einen Agenten für Kundenprojekte, Übernahme in die Latus-Instanz.
 
@@ -108,3 +109,22 @@ Claude in der Desktop-Sitzung gebaut, sie zählen hier nicht.
 - Taugt das Modul `lts_studio` als Grundlage für das Kundenportal in der Latus-Instanz?
 - Nächster Schritt wäre ein Pilotkunde mit eigenem Repository und eigenem, nur auf dieses Repository beschränkten Zugriff,
   ausgelöst aus einer Anfrage im Odoo-Kundenportal.
+
+## Übergabe aus Odoo an den Agenten (ab `lts_studio` 20.0.1.3.0)
+
+Ablauf: Kunde reicht im Portal ein → Latus klärt und gibt frei (Reviewer) → Reviewer klickt in der Anfrage
+**«Hand over to agent»** → Odoo legt im Repository des Projekts ein GitHub-Issue an und kommentiert
+`@claude Bitte umsetzen.` → Status «In Umsetzung», Link zum Issue an der Anfrage, auch im Portal sichtbar.
+Danach wie bisher: Agent, Odoo.sh-Build, Review durch Kyle, Merge durch Latus. Nie automatisch beim Freigeben.
+
+Einrichtung (einmalig, André):
+
+| Schritt | Wie |
+|---|---|
+| Fein abgestufte Tokens in der Organisation erlauben | github.com/organizations/gitlatus/settings/personal-access-tokens → Fine-grained tokens erlauben |
+| Token erzeugen | GitHub → Profilbild → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Resource owner `gitlatus`, Repository access «Only select repositories» → `latus-studio`, Permissions → Repository → **Issues: Read and write** (sonst nichts), Ablauf z. B. 90 Tage |
+| Token in Odoo hinterlegen | Odoo (Staging) im Entwicklermodus → Einstellungen → Technisch → Systemparameter → Neu: Schlüssel `lts_studio.github_token`, Wert = Token. Nur Admins sehen Systemparameter |
+| Repository am Projekt | Projekt → Settings → Latus Studio → GitHub Repository `gitlatus/latus-studio` |
+
+Der Token läuft unter Andrés Konto; deshalb akzeptiert der Workflow den `@claude`-Kommentar (Schreibrecht wird geprüft).
+Später für mehrere Kunden: eigene GitHub App mit kurzlebigen Tokens pro Repository.

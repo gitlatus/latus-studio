@@ -333,3 +333,9 @@ Details in `PILOT.md`.
   vorerst nur in Ausnahmefällen.
 - Tests: Dialog und Ziel im Kommentar (`test_agent_handover.py`), Portal-Wahl nur bei erlaubtem Projekt, Prod nie
   (`test_portal.py`). **Nicht geprüft:** in Odoo und der neue Workflow-Schritt auf GitHub.
+
+## Feld Geburtstag am Kontakt – 2026-12-02 (`lts_studio` 20.0.1.9.0, Claude-Agent, Issue #8)
+
+- Neues Feld `lts_birthday` (Datum) auf `res.partner`, im Kontaktformular unter der zweiten E-Mail. Übersetzung in `de.po`.
+- Keine Rechte-, Daten- oder Lastauswirkung (eine zusätzliche Spalte, keine Migration).
+- Geprüft: `py_compile`, XML wohlgeformt. **Nicht geprüft:** Installation und Darstellung in Odoo.

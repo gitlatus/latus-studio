@@ -261,3 +261,7 @@ Details in `PILOT.md`.
   offenbar nicht oder ihr Fehler fiel nicht auf; das Modul wurde trotzdem aktualisiert. Der Branch des Agenten (Issue #2)
   lief dagegen als Development-Build mit Tests. Vorschlag: grössere Änderungen zuerst auf einem eigenen Branch bauen
   lassen und das Testergebnis prüfen, dann nach `stage`. Auf Odoo.sh im Build von `stage` nachsehen, ob Tests laufen.
+- **Durchlauf bestätigt (20.0.1.3.1):** André hat bei der freigegebenen Testanfrage (id 6) auf «Hand over to agent» geklickt.
+  Odoo hat Issue #4 in `gitlatus/latus-studio` angelegt und `@claude Bitte umsetzen.` kommentiert; die Anfrage steht auf
+  «In Progress» mit Link zum Issue, im Chatter «Approved → In Progress» und «Handed over to the agent: …». Im Portal sieht
+  Testbenutzer A «In Progress» und «Latus is implementing your request…». Ergebnis des Agenten-Laufs zu Issue #4 offen.

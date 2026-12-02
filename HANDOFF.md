@@ -255,3 +255,9 @@ Details in `PILOT.md`.
 - Geprüft: Syntax, XML, Zeilenlänge, `de.po` vollständig. **Nicht geprüft:** Installation, Tests und echter Aufruf in Odoo.
 - Bekannte Lücke: Scheitert der Kommentar nach angelegtem Issue, bleibt das Issue auf GitHub ohne Verknüpfung in Odoo
   (Odoo rollt zurück). Selten; bei Bedarf später abfangen.
+- **Fehler beim ersten Klick (20.0.1.3.0):** `ir.config_parameter.get_param` gibt es in Odoo 20 nicht mehr; neu
+  `get_str`/`set_str` (auch `get_int`, `get_bool`, `get_float`). Behoben in 20.0.1.3.1, Tests angepasst.
+- **Lehre:** Die Tests hätten den Fehler gefunden (schon `setUpClass` ruft `set_param`). Beim Build von `stage` liefen sie
+  offenbar nicht oder ihr Fehler fiel nicht auf; das Modul wurde trotzdem aktualisiert. Der Branch des Agenten (Issue #2)
+  lief dagegen als Development-Build mit Tests. Vorschlag: grössere Änderungen zuerst auf einem eigenen Branch bauen
+  lassen und das Testergebnis prüfen, dann nach `stage`. Auf Odoo.sh im Build von `stage` nachsehen, ob Tests laufen.

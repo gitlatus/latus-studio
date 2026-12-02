@@ -104,7 +104,7 @@ class ProjectTask(models.Model):
         repo = (self.project_id.lts_studio_github_repo or '').strip()
         if not repo:
             raise UserError(_('Set the GitHub repository on the project first (Project > Settings > Latus Studio).'))
-        token = self.env['ir.config_parameter'].sudo().get_param(LTS_STUDIO_TOKEN_PARAM)
+        token = self.env['ir.config_parameter'].sudo().get_str(LTS_STUDIO_TOKEN_PARAM).strip()
         if not token:
             raise UserError(_('The GitHub token is missing (system parameter %s).', LTS_STUDIO_TOKEN_PARAM))
 

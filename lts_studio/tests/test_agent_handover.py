@@ -20,7 +20,7 @@ class TestLtsStudioAgentHandover(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env['ir.config_parameter'].sudo().set_param('lts_studio.github_token', 'test-token')
+        cls.env['ir.config_parameter'].sudo().set_str('lts_studio.github_token', 'test-token')
         cls.reviewer = new_test_user(
             cls.env, login='lts_studio_handover_reviewer',
             groups='project.group_project_user,lts_studio.group_lts_studio_reviewer')
@@ -65,9 +65,10 @@ class TestLtsStudioAgentHandover(TransactionCase):
         self.project.lts_studio_github_repo = False
         with patch(POST) as post, self.assertRaises(UserError):
             self.task.with_user(self.reviewer).action_lts_studio_send_to_agent()
+        post.assert_not_called()
         self.project.lts_studio_github_repo = 'gitlatus/latus-studio'
-        self.env['ir.config_parameter'].sudo().set_param('lts_studio.github_token', False)
-        with self.assertRaises(UserError):
+        self.env['ir.config_parameter'].sudo().set_str('lts_studio.github_token', False)
+        with patch(POST) as post, self.assertRaises(UserError):
             self.task.with_user(self.reviewer).action_lts_studio_send_to_agent()
         post.assert_not_called()
 

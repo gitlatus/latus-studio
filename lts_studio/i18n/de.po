@@ -504,3 +504,9 @@ msgstr "Latus bestätigt die Wahl, bevor die Umsetzung beginnt."
 #: model_terms:ir.ui.view,arch_db:lts_studio.view_partner_form_lts_studio
 msgid "Birthday"
 msgstr "Geburtstag"
+
+#. module: lts_studio
+#: model:ir.model.fields,field_description:lts_studio.field_res_partner__lts_employee_count
+#: model_terms:ir.ui.view,arch_db:lts_studio.view_partner_form_lts_studio
+msgid "Number of Employees"
+msgstr "Mitarbeiterzahl"

@@ -339,3 +339,9 @@ Details in `PILOT.md`.
 - Neues Feld `lts_birthday` (Datum) auf `res.partner`, im Kontaktformular unter der zweiten E-Mail. Übersetzung in `de.po`.
 - Keine Rechte-, Daten- oder Lastauswirkung (eine zusätzliche Spalte, keine Migration).
 - Geprüft: `py_compile`, XML wohlgeformt. **Nicht geprüft:** Installation und Darstellung in Odoo.
+
+## Feld Mitarbeiterzahl am Kontakt – 2026-12-08 (`lts_studio` 20.0.1.10.0, Claude-Agent, Issue #11)
+
+- Neues Feld `lts_employee_count` (Ganzzahl) auf `res.partner`, im Kontaktformular unter dem Geburtstag. Übersetzung in `de.po`.
+- Keine Rechte-, Daten- oder Lastauswirkung (eine zusätzliche Spalte, keine Migration).
+- Geprüft: `py_compile`, XML wohlgeformt. **Nicht geprüft:** Installation und Darstellung in Odoo.

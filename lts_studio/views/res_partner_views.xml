@@ -17,6 +17,10 @@
                     <i class="oi oi-filled d-none d-md-inline-flex" data-icon="cake" title="Birthday"/>
                     <field name="lts_birthday" placeholder="Birthday"/>
                 </div>
+                <label for="lts_employee_count"/>
+                <div class="w-md-50">
+                    <field name="lts_employee_count"/>
+                </div>
             </xpath>
         </field>
     </record>

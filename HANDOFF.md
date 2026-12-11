@@ -345,3 +345,36 @@ Details in `PILOT.md`.
 - Neues Feld `lts_employee_count` (Ganzzahl) auf `res.partner`, im Kontaktformular unter dem Geburtstag. Übersetzung in `de.po`.
 - Keine Rechte-, Daten- oder Lastauswirkung (eine zusätzliche Spalte, keine Migration).
 - Geprüft: `py_compile`, XML wohlgeformt. **Nicht geprüft:** Installation und Darstellung in Odoo.
+
+## Angebot aus Lieferantenofferten mit Claude – 2026-12-11 (`lts_quote_ai` 20.0.1.0.0, Claude-Sitzung)
+
+- Anlass: Demo für Cooling Vans (Odoo 18). Chris erhält pro Fahrzeug mehrere Lieferantenofferten in verschiedenen
+  Formaten und stellt daraus von Hand ein gegliedertes Kundenangebot zusammen (rund eine Stunde). Wir probieren den
+  Ablauf zuerst in der Sandbox (Odoo 20). Entscheid André: Claude-API anschliessen, Demo-Offerten selbst erstellen.
+- Neues Modul `lts_quote_ai` (abhängig von `sale_management`, Community), bewusst nicht in `lts_studio`:
+  - Knopf «Quote from Offers (AI)» im Angebot (nur Status Angebot/Gesendet, Gruppe Verkauf Benutzer). Der Dialog
+    `lts.quote.ai.wizard` wählt die Anhänge des Angebots vor (PDF, Excel .xlsx, CSV, Text, Bilder), dazu die
+    Gliederung (Abschnitt pro Zeile, Unterabschnitt mit «-») und einen Aufschlag in Prozent.
+  - Odoo sendet die Dateien an die Claude API (Modell `claude-opus-5-5`, offizielles Paket `anthropic`, Structured
+    Outputs mit festem JSON-Schema, serverseitiger Fallback bei Ablehnung). Excel wandelt Odoo vorher mit `openpyxl`
+    in Text um, PDFs und Bilder gehen direkt.
+  - Odoo legt Abschnitte, Unterabschnitte (Odoo 20 Standard) und Positionen ohne Produkt an. Beschreibung mit Quelle
+    und Einkaufspreis, Verkaufspreis = Einkaufspreis + Aufschlag. Nicht zuordenbare Positionen kommen in
+    «Unassigned». Bestehende Zeilen bleiben. Chatter-Eintrag: KI-Entwurf, Hinweise von Claude, fremde Währungen
+    (keine Umrechnung).
+- API-Schlüssel: Systemparameter `lts_quote_ai.anthropic_api_key` (nicht im Code). `requirements.txt` im
+  Repository-Root mit `anthropic>=2.20,<3`, damit Odoo.sh das Paket installiert.
+- Demo-Daten (nur Development-Builds): fiktiver Kunde «DEMO Kühlfahrzeuge AG», ein Angebot mit drei fiktiven Offerten
+  unter `lts_quote_ai/demo/files/` (Isobox PDF in CHF mit Rabatt, Frigotec PDF in EUR auf Englisch mit Projektrabatt
+  und Option, Garage Nord Excel in CHF). Alle Dateien sind als Demo markiert. Auf Staging gibt es keine Demo-Daten:
+  dort die Dateien aus dem Repository von Hand anhängen.
+- Odoo-20-Hinweis: `ir.attachment` hat kein Feld `datas` mehr; Dateien in XML über `raw` mit `type="bytes"` laden.
+- Last: ein API-Aufruf pro Klick (etwa 30–90 Sekunden, blockiert die Anfrage so lange). Grob 0.20–0.50 USD pro Lauf
+  mit drei bis fünf Offerten (Schätzung). Keine Auswirkungen auf andere Ansichten.
+- Geprüft: lokal in Odoo 20.0 (aktueller Stand von GitHub) mit PostgreSQL 16 installiert, mit Demo-Daten; 9 Tests in
+  `tests/test_lts_quote_ai.py` bestanden (Claude simuliert); Dialog wählt die drei Demo-Offerten vor, Excel-Text und
+  PDF-Blöcke stimmen; deutsche Übersetzung lädt. **Nicht geprüft:** echter Aufruf der Claude API (kein Schlüssel in
+  der Sitzung), Qualität der Zuordnung, Odoo.sh-Build und Darstellung im Browser.
+- Offen: Icon `static/description/icon.png` fehlt (wie bei `lts_studio`). Für Cooling Vans (Odoo 18) anpassen:
+  `get_param` statt `get_str`, keine Unterabschnitte im Standard, `datas` statt `raw` in Demo-Daten. Datenschutz:
+  Offerten gehen an Anthropic; vor echtem Einsatz mit Kunde klären (DPA).

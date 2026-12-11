@@ -1,0 +1,230 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * lts_quote_ai
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 00:00+0000\n"
+"PO-Revision-Date: 2026-12-11 00:00+0000\n"
+"Last-Translator: latus GmbH\n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: lts_quote_ai
+#: model:ir.model,name:lts_quote_ai.model_lts_quote_ai_wizard
+msgid "Draft quotation lines from supplier offers"
+msgstr "Angebotszeilen aus Lieferantenofferten entwerfen"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__lts_order_id
+msgid "Quotation"
+msgstr "Angebot"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_wizard__lts_order_id
+msgid "Quotation that receives the draft lines."
+msgstr "Angebot, in das die Entwurfszeilen kommen."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__lts_attachment_ids
+msgid "Supplier Offers"
+msgstr "Lieferantenofferten"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_wizard__lts_attachment_ids
+msgid ""
+"Files attached to the quotation that Claude reads: PDF, Excel (.xlsx), CSV, "
+"text or images."
+msgstr ""
+"Anhänge des Angebots, die Claude liest: PDF, Excel (.xlsx), CSV, Text oder "
+"Bilder."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__lts_structure
+msgid "Structure"
+msgstr "Gliederung"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_wizard__lts_structure
+msgid ""
+"One section per line. Lines starting with \"-\" are subsections of the "
+"section above."
+msgstr ""
+"Ein Abschnitt pro Zeile. Zeilen mit «-» am Anfang sind Unterabschnitte des "
+"Abschnitts darüber."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__lts_markup_percent
+msgid "Markup (%)"
+msgstr "Aufschlag (%)"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_wizard__lts_markup_percent
+msgid "Added to the supplier cost to get the sales price of each line."
+msgstr "Wird auf den Einkaufspreis geschlagen und ergibt den Verkaufspreis jeder Zeile."
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_sale_order_view_form
+msgid "Quote from Offers (AI)"
+msgstr "Angebot aus Offerten (KI)"
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/models/sale_order.py:0
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
+msgid "Quote from Supplier Offers"
+msgstr "Angebot aus Lieferantenofferten"
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
+msgid ""
+"Claude (AI) reads the selected supplier offers and adds draft lines to the "
+"quotation, grouped by the sections below. The files are sent to Anthropic "
+"for this."
+msgstr ""
+"Claude (KI) liest die gewählten Lieferantenofferten und fügt dem Angebot "
+"Entwurfszeilen hinzu, gegliedert nach den Abschnitten unten. Die Dateien "
+"werden dafür an Anthropic gesendet."
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
+msgid ""
+"Attach offers to the quotation first (chatter). Supported: PDF, Excel "
+"(.xlsx), CSV, text, images. One run takes about one minute."
+msgstr ""
+"Offerten zuerst im Chatter an das Angebot anhängen. Möglich sind PDF, Excel "
+"(.xlsx), CSV, Text und Bilder. Ein Lauf dauert etwa eine Minute."
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
+msgid "Create Draft Lines"
+msgstr "Entwurfszeilen erstellen"
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Draft lines can only be added to quotations."
+msgstr "Entwurfszeilen können nur Angeboten hinzugefügt werden."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Select at least one supplier offer."
+msgstr "Wählen Sie mindestens eine Lieferantenofferte."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Enter at least one section in the structure."
+msgstr "Geben Sie in der Gliederung mindestens einen Abschnitt ein."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Claude found no offered items in the selected files."
+msgstr "Claude hat in den gewählten Dateien keine Positionen gefunden."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+#, python-format
+msgid ""
+"These files cannot be read: %(files)s. Use PDF, Excel (.xlsx), CSV, text or "
+"images."
+msgstr ""
+"Diese Dateien können nicht gelesen werden: %(files)s. Verwenden Sie PDF, "
+"Excel (.xlsx), CSV, Text oder Bilder."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "The selected files are too large together (max. 25 MB)."
+msgstr "Die gewählten Dateien sind zusammen zu gross (max. 25 MB)."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+#, python-format
+msgid "The Excel file cannot be read: %s"
+msgstr "Die Excel-Datei kann nicht gelesen werden: %s"
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+#, python-format
+msgid ""
+"No Anthropic API key is set. An administrator adds it under Settings > "
+"Technical > System Parameters with the key %s."
+msgstr ""
+"Es ist kein Anthropic-API-Schlüssel hinterlegt. Eine Administratorin oder ein "
+"Administrator trägt ihn unter Einstellungen > Technisch > Systemparameter mit "
+"dem Schlüssel %s ein."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "The Python package 'anthropic' is not installed (see requirements.txt)."
+msgstr "Das Python-Paket «anthropic» ist nicht installiert (siehe requirements.txt)."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "The Anthropic API key was rejected. Check the system parameter."
+msgstr "Der Anthropic-API-Schlüssel wurde abgelehnt. Prüfen Sie den Systemparameter."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Claude is busy right now. Try again in a minute."
+msgstr "Claude ist gerade ausgelastet. Versuchen Sie es in einer Minute erneut."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+#, python-format
+msgid "Claude returned an error: %s"
+msgstr "Claude hat einen Fehler gemeldet: %s"
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Claude cannot be reached. Check the internet connection."
+msgstr "Claude ist nicht erreichbar. Prüfen Sie die Internetverbindung."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Claude declined to process these files."
+msgstr "Claude hat die Verarbeitung dieser Dateien abgelehnt."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "The offers are too long for one run. Select fewer files."
+msgstr "Die Offerten sind für einen Lauf zu lang. Wählen Sie weniger Dateien."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Claude returned an unexpected answer. Try again."
+msgstr "Claude hat eine unerwartete Antwort geliefert. Versuchen Sie es erneut."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Draft lines created by Claude (AI). Check every line before sending."
+msgstr "Entwurfszeilen von Claude (KI) erstellt. Prüfen Sie jede Zeile vor dem Versand."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+#, python-format
+msgid "%(count)s lines from: %(files)s. Markup: %(markup)s %%."
+msgstr "%(count)s Zeilen aus: %(files)s. Aufschlag: %(markup)s %%."
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Notes from Claude:"
+msgstr "Hinweise von Claude:"
+
+#. module: lts_quote_ai
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+#, python-format
+msgid ""
+"Some supplier prices are in %(currencies)s, not in %(currency)s. They were "
+"not converted."
+msgstr ""
+"Einige Lieferantenpreise sind in %(currencies)s statt in %(currency)s. Sie "
+"wurden nicht umgerechnet."

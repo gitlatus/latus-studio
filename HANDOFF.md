@@ -452,3 +452,4 @@ Details in `PILOT.md`.
   markiert). Preise wie im ersten Lauf korrekt. Erneuter Import beider Dateien plus umbenannter Kopie abgelehnt,
   9 Positionen. Fehlender Punkt zwischen Prüfhinweisen behoben in 20.0.1.3.1 (13 Tests lokal bestanden).
   Claude ordnet «Vorbereitung Hebebühne» je nach Lauf Kofferaufbau oder Hebebühne zu (bei Bedarf als Regel festlegen).
+- 2026-12-11: André hat `lts_quote_ai` 20.0.1.3.1 auf Staging installiert (Modul-Update über Apps).

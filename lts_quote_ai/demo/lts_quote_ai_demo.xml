@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- DEMO data: fictional customer and suppliers, generated for the latus sandbox. -->
+    <!-- NOTE: Odoo 20 has no "datas" field on ir.attachment anymore; files load into "raw". -->
+
+    <record id="lts_demo_partner" model="res.partner">
+        <field name="name">DEMO Kühlfahrzeuge AG (fictional)</field>
+        <field name="is_company" eval="True"/>
+        <field name="city">Musterdorf</field>
+    </record>
+
+    <record id="lts_demo_sale_order" model="sale.order">
+        <field name="partner_id" ref="lts_demo_partner"/>
+        <field name="client_order_ref">DEMO refrigerated van, long wheelbase</field>
+    </record>
+
+    <record id="lts_demo_attachment_isobox" model="ir.attachment">
+        <field name="name">demo_isobox_offerte_2026-118.pdf</field>
+        <field name="raw" type="bytes" file="lts_quote_ai/demo/files/demo_isobox_offerte_2026-118.pdf"/>
+        <field name="mimetype">application/pdf</field>
+        <field name="res_model">sale.order</field>
+        <field name="res_id" eval="ref('lts_demo_sale_order')"/>
+    </record>
+
+    <record id="lts_demo_attachment_frigotec" model="ir.attachment">
+        <field name="name">demo_frigotec_quotation_Q-55731.pdf</field>
+        <field name="raw" type="bytes" file="lts_quote_ai/demo/files/demo_frigotec_quotation_Q-55731.pdf"/>
+        <field name="mimetype">application/pdf</field>
+        <field name="res_model">sale.order</field>
+        <field name="res_id" eval="ref('lts_demo_sale_order')"/>
+    </record>
+
+    <record id="lts_demo_attachment_garage" model="ir.attachment">
+        <field name="name">demo_garage_nord_angebot_A-7741.xlsx</field>
+        <field name="raw" type="bytes" file="lts_quote_ai/demo/files/demo_garage_nord_angebot_A-7741.xlsx"/>
+        <field name="mimetype">application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</field>
+        <field name="res_model">sale.order</field>
+        <field name="res_id" eval="ref('lts_demo_sale_order')"/>
+    </record>
+
+</odoo>

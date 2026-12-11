@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="lts_quote_ai_wizard_view_form" model="ir.ui.view">
+        <field name="name">lts.quote.ai.wizard.view.form</field>
+        <field name="model">lts.quote.ai.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Quote from Supplier Offers">
+                <p>
+                    Claude (AI) reads the selected supplier offers and adds draft lines to the quotation,
+                    grouped by the sections below. The files are sent to Anthropic for this.
+                </p>
+                <group>
+                    <field name="lts_order_id" readonly="1"/>
+                    <field name="lts_attachment_ids" widget="many2many_tags"
+                           domain="[('res_model', '=', 'sale.order'), ('res_id', '=', lts_order_id)]"
+                           options="{'no_create': True}"/>
+                    <field name="lts_markup_percent"/>
+                    <field name="lts_structure" widget="text"/>
+                </group>
+                <p class="text-muted">
+                    Attach offers to the quotation first (chatter). Supported: PDF, Excel (.xlsx), CSV, text, images.
+                    One run takes about one minute.
+                </p>
+                <footer>
+                    <button name="action_generate" type="object" string="Create Draft Lines" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

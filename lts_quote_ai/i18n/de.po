@@ -228,3 +228,17 @@ msgid ""
 msgstr ""
 "Einige Lieferantenpreise sind in %(currencies)s statt in %(currency)s. Sie "
 "wurden nicht umgerechnet."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_sale_order_line__lts_quote_ai_supplier_info
+msgid "Supplier / Cost"
+msgstr "Lieferant / Einkauf"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_sale_order_line__lts_quote_ai_supplier_info
+msgid ""
+"Internal only, not printed on the quotation: supplier, source file and "
+"purchase price of a line drafted by Claude."
+msgstr ""
+"Nur intern, erscheint nicht auf dem Angebot: Lieferant, Quelldatei und "
+"Einkaufspreis einer von Claude entworfenen Zeile."

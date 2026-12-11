@@ -88,7 +88,9 @@ class TestLtsQuoteAi(TransactionCase):
         mounting = lines.filtered(lambda line: line.name.startswith('Mounting'))
         self.assertEqual(mounting.product_uom_qty, 9)
         self.assertAlmostEqual(mounting.price_unit, 104.5)
-        self.assertIn('Frigotec · q.pdf, p. 1 · cost 95.00 EUR', mounting.name)
+        # supplier and cost stay internal, out of the description printed for the customer
+        self.assertEqual(mounting.name, 'Mounting')
+        self.assertEqual(mounting.lts_quote_ai_supplier_info, 'Frigotec · q.pdf, p. 1 · cost 95.00 EUR')
         self.assertEqual(mounting.parent_id.name, 'Installation')
         self.assertEqual(mounting.parent_id.parent_id.name, 'Refrigeration')
 

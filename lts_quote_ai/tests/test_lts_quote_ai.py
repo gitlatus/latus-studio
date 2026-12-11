@@ -169,7 +169,7 @@ class TestLtsQuoteAi(TransactionCase):
         self._attach(order, 'chassis.txt', b'Van offer')
         self._process_offers(order, [
             _position(action='update', line_id=van_line.id, component='Chassis', description='Van L3H2',
-                      unit_cost=44514, currency='CHF', needs_review=True, review_reason='Gross weight missing.'),
+                      unit_cost=44514, currency='CHF', needs_review=True, review_reason='Gross weight missing'),
         ])
         self.assertEqual(van_line.lts_quote_ai_review_note, 'Gross weight missing. Sales price to complete.')
 

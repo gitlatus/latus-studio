@@ -433,6 +433,8 @@ class LtsQuoteAiWizard(models.TransientModel):
         parts = []
         for note in notes:
             note = (note or '').strip()
+            if note and note[-1] not in '.!?:;':
+                note += '.'
             if note and note not in parts:
                 parts.append(note)
         return ' '.join(parts)

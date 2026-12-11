@@ -433,3 +433,16 @@ Details in `PILOT.md`.
 - Offen: auf Staging deployen, Modul aktualisieren, Demo-Szenario mit echtem Claude durchspielen (Produkte und Kunde
   dort anlegen, Staging hat keine Demo-Daten). Preisregeln pro Komponente klärt Cooling Vans; sie können als Regel
   erfasst werden. Abschnittsname «Unassigned» ist englisch fest im Code.
+- Demo auf Staging mit 20.0.1.2.0 (echter Claude-Lauf, 2026-12-11): DEMO-Kunde (ID 18) und vier DEMO-Produkte (ID 1–4)
+  angelegt. S00006 aus der Gesprächszusammenfassung (16 s): 6 Positionen in 5 Abschnitten, KF-42, Hebebühne und Regal
+  als Produkte mit Odoo-Preis, Chassis, Zurrschienen und Überführung offen markiert. Chassis-Excel (12 s): Chassis mit
+  Optionen zusammengefasst, Einkauf 45'894 CHF (4 % Flottenrabatt nur aufs Fahrzeug) korrekt, Überführung ergänzt.
+  Kress-PDF (17 s): KF-42 mit Einkauf 18'876.50 (5 % Rabatt) ergänzt, Zurrschienen ergänzt (2 Stk.), Seitentür,
+  Vorbereitung Hebebühne und Montage neu im Abschnitt Kofferaufbau; Option Dachklappe nur im Chatter. Erneuter Import
+  (gleiche Datei und umbenannte Kopie) abgelehnt, weiterhin 9 Positionen.
+- Gefunden: Beim Ergänzen hängt der Prüfhinweis an den alten Hinweis an (Chassis-Zeile enthält noch «Chassis-Offerte
+  ausstehend»). Seitentür kam ohne Prüfmarkierung, obwohl der Kunde laut Gespräch noch nicht entschieden hat.
+- Behoben in `lts_quote_ai` 20.0.1.3.0: Beim Ergänzen ersetzt der neue Prüfgrund den alten Hinweis (Claude wiederholt,
+  was noch offen ist). Neue Startregel «Offene Kundenentscheide» (`forcecreate="0"`: nur bei Neuinstallation; auf
+  Staging direkt als Regel ID 11 eingetragen, damit beim Update keine doppelte entsteht). Spalte «Beschreibung» der
+  Angebotszeilen mindestens 450 px breit (`width="[450]"`), auf Wunsch von André. Neuer Test für den Prüfhinweis.

@@ -163,6 +163,16 @@ class TestLtsQuoteAi(TransactionCase):
         self.assertEqual((source.name, source.lts_updated_count, source.lts_added_count),
                          ('chassis.txt', 1, 3))
 
+    def test_update_replaces_review_note(self):
+        order = self._draft()
+        van_line = order.order_line.filtered(lambda line: line.name == 'Van 3.5 t, automatic')
+        self._attach(order, 'chassis.txt', b'Van offer')
+        self._process_offers(order, [
+            _position(action='update', line_id=van_line.id, component='Chassis', description='Van L3H2',
+                      unit_cost=44514, currency='CHF', needs_review=True, review_reason='Gross weight missing.'),
+        ])
+        self.assertEqual(van_line.lts_quote_ai_review_note, 'Gross weight missing. Sales price to complete.')
+
     def test_update_sets_product_and_its_price(self):
         order, _call = self._from_conversation([_position(component='Body', description='Box body about 4.2 m')])
         box_line = order.order_line.filtered(lambda line: not line.display_type)

@@ -13,6 +13,11 @@
             <xpath expr="//field[@name='order_line']/list" position="attributes">
                 <attribute name="decoration-warning">lts_quote_ai_review</attribute>
             </xpath>
+            <!-- wide enough for the multi-line descriptions next to the extra AI columns; [min] in px -->
+            <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']"
+                   position="attributes">
+                <attribute name="width">[450]</attribute>
+            </xpath>
             <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']" position="after">
                 <field name="lts_quote_ai_supplier_info" optional="show" readonly="1"/>
                 <field name="lts_quote_ai_cost" optional="show" readonly="1" invisible="not lts_quote_ai_cost"/>

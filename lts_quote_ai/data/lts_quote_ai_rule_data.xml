@@ -74,4 +74,14 @@ needs_review setzen und kurz begründen. Optionen, die nicht im Total der Offert
 übernehmen, sondern in notes erwähnen.</field>
     </record>
 
+    <!-- forcecreate="0": created on install only; databases that have the module already add it themselves -->
+    <record id="lts_quote_ai_rule_open_points" model="lts.quote.ai.rule" forcecreate="0">
+        <field name="name">Offene Kundenentscheide</field>
+        <field name="lts_kind">rule</field>
+        <field name="sequence">60</field>
+        <field name="lts_text">Positionen, über die der Kunde laut Gesprächszusammenfassung oder bisherigem Entwurf noch
+nicht entschieden hat (z. B. «Kunde entscheidet nach Besichtigung»), immer mit needs_review markieren, auch wenn
+eine Lieferantenofferte sie mit Preis enthält. review_reason: «Kunde hat noch nicht entschieden».</field>
+    </record>
+
 </odoo>

@@ -50,7 +50,8 @@ General rules:
   names, purchase prices, discounts, offer numbers or file names there. With a product_id, describe only
   what differs from the product, or leave it empty.
 - needs_review: true if anything is uncertain (assignment, variant, quantity, price) or technical details
-  are missing; review_reason says briefly what to check. Otherwise false and empty.
+  are missing; review_reason says briefly what to check. Otherwise false and empty. On "update",
+  review_reason replaces the line's current review note: repeat only what is still open.
 - Skip subtotals, totals and VAT lines. Freight, transfer or installation are their own lines.
 - notes: what the salesperson must know: open questions, assumptions, options not taken over, validity,
   delivery times, currencies. Empty if nothing.
@@ -419,8 +420,8 @@ class LtsQuoteAiWizard(models.TransientModel):
             vals['lts_quote_ai_supplier_info'] = info
         if position.get('needs_review'):
             vals['lts_quote_ai_review'] = True
-            vals['lts_quote_ai_review_note'] = self._lts_join_notes(
-                line.lts_quote_ai_review_note if line else '',
+            # the new reason replaces the old note: Claude saw it and repeats what still applies
+            vals['lts_quote_ai_review_note'] = (
                 (position.get('review_reason') or '').strip() or self.env._("Check this line."))
         elif line:
             vals['lts_quote_ai_review'] = False

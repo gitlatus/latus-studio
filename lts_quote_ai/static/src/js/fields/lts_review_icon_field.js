@@ -62,6 +62,10 @@ export const ltsReviewIconField = {
     component: LtsReviewIconField,
     displayName: _t("Review"),
     supportedTypes: ["boolean"],
+    // as boolean_toggle: a line of the list can be marked as checked without being in edition
+    extractProps(_, dynamicInfo) {
+        return { readonly: dynamicInfo.readonly };
+    },
     // what the popover shows: loaded with the line, without a column of its own in the list
     fieldDependencies: [{ name: "lts_quote_ai_review_note", type: "char" }],
 };

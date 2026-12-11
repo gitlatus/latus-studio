@@ -1,13 +1,13 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# * lts_quote_ai
+# 	* lts_quote_ai
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 00:00+0000\n"
-"PO-Revision-Date: 2026-12-11 00:00+0000\n"
+"POT-Creation-Date: 2026-12-11 18:47+0000\n"
+"PO-Revision-Date: 2026-12-11 18:47+0000\n"
 "Last-Translator: latus GmbH\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -17,93 +17,56 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: lts_quote_ai
-#: model:ir.model,name:lts_quote_ai.model_lts_quote_ai_wizard
-msgid "Draft quotation lines from supplier offers"
-msgstr "Angebotszeilen aus Lieferantenofferten entwerfen"
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_rule_view_form
+msgid "AI Quote Rule"
+msgstr "KI-Offertenregel"
 
 #. module: lts_quote_ai
-#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__lts_order_id
-msgid "Quotation"
-msgstr "Angebot"
+#: model:ir.actions.act_window,name:lts_quote_ai.lts_quote_ai_rule_action
+#: model:ir.ui.menu,name:lts_quote_ai.lts_quote_ai_rule_menu
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_rule_view_list
+msgid "AI Quote Rules"
+msgstr "KI-Offertenregeln"
 
 #. module: lts_quote_ai
-#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_wizard__lts_order_id
-msgid "Quotation that receives the draft lines."
-msgstr "Angebot, in das die Entwurfszeilen kommen."
-
-#. module: lts_quote_ai
-#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__lts_attachment_ids
-msgid "Supplier Offers"
-msgstr "Lieferantenofferten"
-
-#. module: lts_quote_ai
-#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_wizard__lts_attachment_ids
-msgid ""
-"Files attached to the quotation that Claude reads: PDF, Excel (.xlsx), CSV, "
-"text or images."
-msgstr ""
-"Anhänge des Angebots, die Claude liest: PDF, Excel (.xlsx), CSV, Text oder "
-"Bilder."
-
-#. module: lts_quote_ai
-#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__lts_structure
-msgid "Structure"
-msgstr "Gliederung"
-
-#. module: lts_quote_ai
-#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_wizard__lts_structure
-msgid ""
-"One section per line. Lines starting with \"-\" are subsections of the "
-"section above."
-msgstr ""
-"Ein Abschnitt pro Zeile. Zeilen mit «-» am Anfang sind Unterabschnitte des "
-"Abschnitts darüber."
-
-#. module: lts_quote_ai
-#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__lts_markup_percent
-msgid "Markup (%)"
-msgstr "Aufschlag (%)"
-
-#. module: lts_quote_ai
-#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_wizard__lts_markup_percent
-msgid "Added to the supplier cost to get the sales price of each line."
-msgstr "Wird auf den Einkaufspreis geschlagen und ergibt den Verkaufspreis jeder Zeile."
-
-#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_sale_order__lts_quote_ai_source_ids
 #: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_sale_order_view_form
-msgid "Quote from Offers (AI)"
-msgstr "Angebot aus Offerten (KI)"
+msgid "AI Sources"
+msgstr "KI-Quellen"
 
 #. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_rule__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: lts_quote_ai
+#. odoo-python
 #: code:addons/lts_quote_ai/models/sale_order.py:0
-#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
-msgid "Quote from Supplier Offers"
-msgstr "Angebot aus Lieferantenofferten"
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_sale_order_view_form
+msgid "Add Supplier Offers (AI)"
+msgstr "Lieferantenofferten hinzufügen (KI)"
 
 #. module: lts_quote_ai
-#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
-msgid ""
-"Claude (AI) reads the selected supplier offers and adds draft lines to the "
-"quotation, grouped by the sections below. The files are sent to Anthropic "
-"for this."
-msgstr ""
-"Claude (KI) liest die gewählten Lieferantenofferten und fügt dem Angebot "
-"Entwurfszeilen hinzu, gegliedert nach den Abschnitten unten. Die Dateien "
-"werden dafür an Anthropic gesendet."
+#: model_terms:ir.actions.act_window,help:lts_quote_ai.lts_quote_ai_rule_action
+msgid "Add components, rules and examples for Claude"
+msgstr "Komponenten, Regeln und Beispiele für Claude erfassen"
 
 #. module: lts_quote_ai
-#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
-msgid ""
-"Attach offers to the quotation first (chatter). Supported: PDF, Excel "
-"(.xlsx), CSV, text, images. One run takes about one minute."
-msgstr ""
-"Offerten zuerst im Chatter an das Angebot anhängen. Möglich sind PDF, Excel "
-"(.xlsx), CSV, Text und Bilder. Ein Lauf dauert etwa eine Minute."
+#: model:ir.model.fields.selection,name:lts_quote_ai.selection__lts_quote_ai_wizard__lts_mode__offers
+msgid "Add supplier offers"
+msgstr "Lieferantenofferten hinzufügen"
 
 #. module: lts_quote_ai
-#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
-msgid "Create Draft Lines"
-msgstr "Entwurfszeilen erstellen"
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Already processed, skipped: %s"
+msgstr "Bereits verarbeitet, übersprungen: %s"
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_rule_view_form
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_rule_view_search
+msgid "Archived"
+msgstr "Archiviert"
 
 #. module: lts_quote_ai
 #: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
@@ -111,123 +74,529 @@ msgid "Cancel"
 msgstr "Abbrechen"
 
 #. module: lts_quote_ai
+#. odoo-python
 #: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-msgid "Draft lines can only be added to quotations."
-msgstr "Entwurfszeilen können nur Angeboten hinzugefügt werden."
+msgid "Check this line."
+msgstr "Diese Position prüfen."
 
 #. module: lts_quote_ai
-#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-msgid "Select at least one supplier offer."
-msgstr "Wählen Sie mindestens eine Lieferantenofferte."
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_source__lts_checksum
+msgid "Checksum"
+msgstr "Prüfsumme"
 
 #. module: lts_quote_ai
-#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-msgid "Enter at least one section in the structure."
-msgstr "Geben Sie in der Gliederung mindestens einen Abschnitt ein."
-
-#. module: lts_quote_ai
-#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-msgid "Claude found no offered items in the selected files."
-msgstr "Claude hat in den gewählten Dateien keine Positionen gefunden."
-
-#. module: lts_quote_ai
-#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-#, python-format
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
 msgid ""
-"These files cannot be read: %(files)s. Use PDF, Excel (.xlsx), CSV, text or "
-"images."
+"Claude (AI) reads the conversation summary and creates a draft quotation, grouped by the\n"
+"                    components the customer needs. Unknown prices and technical details stay open."
 msgstr ""
-"Diese Dateien können nicht gelesen werden: %(files)s. Verwenden Sie PDF, "
-"Excel (.xlsx), CSV, Text oder Bilder."
+"Claude (KI) liest die Gesprächszusammenfassung und erstellt einen Offertenentwurf, gegliedert nach den\n"
+"                    Komponenten, die der Kunde braucht. Unbekannte Preise und technische Angaben bleiben offen."
 
 #. module: lts_quote_ai
-#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-msgid "The selected files are too large together (max. 25 MB)."
-msgstr "Die gewählten Dateien sind zusammen zu gross (max. 25 MB)."
-
-#. module: lts_quote_ai
-#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-#, python-format
-msgid "The Excel file cannot be read: %s"
-msgstr "Die Excel-Datei kann nicht gelesen werden: %s"
-
-#. module: lts_quote_ai
-#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-#, python-format
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
 msgid ""
-"No Anthropic API key is set. An administrator adds it under Settings > "
-"Technical > System Parameters with the key %s."
+"Claude (AI) reads the selected supplier offers, completes the matching lines of the draft and\n"
+"                    proposes the missing ones. Files already processed for this quotation are skipped."
 msgstr ""
-"Es ist kein Anthropic-API-Schlüssel hinterlegt. Eine Administratorin oder ein "
-"Administrator trägt ihn unter Einstellungen > Technisch > Systemparameter mit "
-"dem Schlüssel %s ein."
+"Claude (KI) liest die ausgewählten Lieferantenofferten, ergänzt die passenden Positionen des Entwurfs und\n"
+"                    schlägt fehlende vor. Bereits verarbeitete Dateien dieser Offerte werden übersprungen."
 
 #. module: lts_quote_ai
-#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-msgid "The Python package 'anthropic' is not installed (see requirements.txt)."
-msgstr "Das Python-Paket «anthropic» ist nicht installiert (siehe requirements.txt)."
-
-#. module: lts_quote_ai
-#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-msgid "The Anthropic API key was rejected. Check the system parameter."
-msgstr "Der Anthropic-API-Schlüssel wurde abgelehnt. Prüfen Sie den Systemparameter."
-
-#. module: lts_quote_ai
-#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-msgid "Claude is busy right now. Try again in a minute."
-msgstr "Claude ist gerade ausgelastet. Versuchen Sie es in einer Minute erneut."
-
-#. module: lts_quote_ai
-#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-#, python-format
-msgid "Claude returned an error: %s"
-msgstr "Claude hat einen Fehler gemeldet: %s"
-
-#. module: lts_quote_ai
+#. odoo-python
 #: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
 msgid "Claude cannot be reached. Check the internet connection."
 msgstr "Claude ist nicht erreichbar. Prüfen Sie die Internetverbindung."
 
 #. module: lts_quote_ai
+#. odoo-python
 #: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-msgid "Claude declined to process these files."
-msgstr "Claude hat die Verarbeitung dieser Dateien abgelehnt."
+msgid "Claude declined to process these documents."
+msgstr "Claude hat die Verarbeitung dieser Dokumente abgelehnt."
 
 #. module: lts_quote_ai
-#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-msgid "The offers are too long for one run. Select fewer files."
-msgstr "Die Offerten sind für einen Lauf zu lang. Wählen Sie weniger Dateien."
+#: model_terms:ir.actions.act_window,help:lts_quote_ai.lts_quote_ai_rule_action
+msgid ""
+"Claude follows these entries when it drafts quotations from conversations "
+"and supplier offers."
+msgstr "Claude hält sich an diese Einträge, wenn es Offerten aus Gesprächen und Lieferantenofferten erstellt."
 
 #. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Claude found nothing to take over from these documents."
+msgstr "Claude hat in diesen Dokumenten nichts zum Übernehmen gefunden."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Claude is busy right now. Try again in a minute."
+msgstr "Claude ist gerade ausgelastet. Versuchen Sie es in einer Minute erneut."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_sale_order_line__lts_quote_ai_review
+msgid ""
+"Claude or Odoo marked this line for a manual check. Untick it once checked."
+msgstr "Claude oder Odoo hat diese Position zur manuellen Prüfung markiert. Nach der Prüfung abwählen."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Claude returned an error: %s"
+msgstr "Claude hat einen Fehler gemeldet: %s"
+
+#. module: lts_quote_ai
+#. odoo-python
 #: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
 msgid "Claude returned an unexpected answer. Try again."
 msgstr "Claude hat eine unerwartete Antwort geliefert. Versuchen Sie es erneut."
 
 #. module: lts_quote_ai
+#. odoo-python
 #: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-msgid "Draft lines created by Claude (AI). Check every line before sending."
-msgstr "Entwurfszeilen von Claude (KI) erstellt. Prüfen Sie jede Zeile vor dem Versand."
+msgid "Claude suggests the product %s instead."
+msgstr "Claude schlägt stattdessen das Produkt %s vor."
 
 #. module: lts_quote_ai
+#. odoo-python
 #: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-#, python-format
-msgid "%(count)s lines from: %(files)s. Markup: %(markup)s %%."
-msgstr "%(count)s Zeilen aus: %(files)s. Aufschlag: %(markup)s %%."
+msgid "Claude wanted to update a line that does not exist: added instead."
+msgstr "Claude wollte eine Position ergänzen, die es nicht gibt: stattdessen neu hinzugefügt."
 
 #. module: lts_quote_ai
+#: model:ir.model.fields.selection,name:lts_quote_ai.selection__lts_quote_ai_rule__lts_kind__component
+msgid "Component"
+msgstr "Komponente"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_rule__lts_kind
+msgid ""
+"Component: a section of the quotation (in this order). Rule: an instruction "
+"for Claude. Example: how to read a supplier format or handle a special case."
+msgstr "Komponente: ein Abschnitt der Offerte (in dieser Reihenfolge). Regel: eine Anweisung für Claude. Beispiel: wie ein Lieferantenformat zu lesen oder ein Sonderfall zu behandeln ist."
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_rule_view_search
+msgid "Components"
+msgstr "Komponenten"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_rule__name
+msgid ""
+"Components: the section name used on the quotation. Rules and examples: a "
+"short title."
+msgstr "Komponenten: der Abschnittsname auf der Offerte. Regeln und Beispiele: ein kurzer Titel."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__lts_conversation
+msgid "Conversation Summary"
+msgstr "Gesprächszusammenfassung"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_sale_order__lts_quote_ai_source_ids
+msgid ""
+"Conversation summaries and supplier offers Claude has processed for this "
+"quotation."
+msgstr "Gesprächszusammenfassungen und Lieferantenofferten, die Claude für diese Offerte verarbeitet hat."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+#: model:ir.model.fields.selection,name:lts_quote_ai.selection__lts_quote_ai_source__lts_kind__conversation
+msgid "Conversation summary"
+msgstr "Gesprächszusammenfassung"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_wizard__lts_mode
+msgid ""
+"Conversation summary: create a new draft quotation. Supplier offers: "
+"complete an existing draft."
+msgstr "Gesprächszusammenfassung: neuen Offertenentwurf erstellen. Lieferantenofferten: bestehenden Entwurf ergänzen."
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
+msgid "Create Draft"
+msgstr "Entwurf erstellen"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_rule__create_uid
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_source__create_uid
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__create_uid
+msgid "Created by"
+msgstr "Erstellt von"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_rule__create_date
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_source__create_date
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__create_date
+msgid "Created on"
+msgstr "Erstellt am"
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_sale_order_view_form
+msgid "Cur."
+msgstr "Whg."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__lts_partner_id
+msgid "Customer"
+msgstr "Kunde"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_wizard__lts_partner_id
+msgid "Customer of the new draft quotation."
+msgstr "Kunde des neuen Offertenentwurfs."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_rule__display_name
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_source__display_name
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__display_name
+#: model:ir.model.fields,field_description:lts_quote_ai.field_sale_order__display_name
+#: model:ir.model.fields,field_description:lts_quote_ai.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_source__name
+msgid "Document"
+msgstr "Dokument"
+
+#. module: lts_quote_ai
+#: model:ir.model,name:lts_quote_ai.model_lts_quote_ai_source
+msgid "Document processed by Claude for a quotation"
+msgstr "Von Claude für eine Offerte verarbeitetes Dokument"
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid ""
+"Documents: %(files)s. Lines completed: %(updated)s, lines added: %(added)s, "
+"to review: %(review)s."
+msgstr "Dokumente: %(files)s. Ergänzte Positionen: %(updated)s, neue Positionen: %(added)s, zu prüfen: %(review)s."
+
+#. module: lts_quote_ai
+#: model:ir.model,name:lts_quote_ai.model_lts_quote_ai_wizard
+msgid "Draft or complete a quotation with Claude"
+msgstr "Offerte mit Claude entwerfen oder ergänzen"
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Draft prepared by Claude (AI). Check every line before sending."
+msgstr "Entwurf von Claude (KI) erstellt. Vor dem Versand jede Position prüfen."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_wizard__lts_order_id
+msgid "Draft quotation the supplier offers are added to."
+msgstr "Offertenentwurf, zu dem die Lieferantenofferten hinzugefügt werden."
+
+#. module: lts_quote_ai
+#: model:ir.module.module,summary:base.module_lts_quote_ai
+msgid ""
+"Draft quotations from conversation summaries and complete them with supplier"
+" offers, with Claude"
+msgstr "Offertenentwürfe aus Gesprächszusammenfassungen erstellen und mit Lieferantenofferten ergänzen, mit Claude"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields.selection,name:lts_quote_ai.selection__lts_quote_ai_rule__lts_kind__example
+msgid "Example"
+msgstr "Beispiel"
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_rule_view_search
+msgid "Examples"
+msgstr "Beispiele"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_source__lts_updated_count
+msgid "Existing lines completed from this document."
+msgstr "Aus diesem Dokument ergänzte bestehende Positionen."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_source__name
+msgid "File name, or \"Conversation summary\"."
+msgstr "Dateiname oder «Gesprächszusammenfassung»."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_wizard__lts_attachment_ids
+msgid ""
+"Files attached to the quotation that Claude reads: PDF, Excel (.xlsx), CSV, "
+"text or images. Files already processed for this quotation are skipped."
+msgstr "An die Offerte angehängte Dateien, die Claude liest: PDF, Excel (.xlsx), CSV, Text oder Bilder. Bereits verarbeitete Dateien dieser Offerte werden übersprungen."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields.selection,name:lts_quote_ai.selection__lts_quote_ai_wizard__lts_mode__conversation
+msgid "From conversation summary"
+msgstr "Aus Gesprächszusammenfassung"
+
+#. module: lts_quote_ai
+#: model:product.template,name:lts_quote_ai.lts_demo_product_lift_product_template
+msgid "Hebebühne 750 kg, Aluminium (DEMO)"
+msgstr ""
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_rule__id
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_source__id
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__id
+#: model:ir.model.fields,field_description:lts_quote_ai.field_sale_order__id
+#: model:ir.model.fields,field_description:lts_quote_ai.field_sale_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_sale_order_line__lts_quote_ai_cost_currency
+msgid "ISO code of the purchase price, e.g. CHF or EUR."
+msgstr "ISO-Code des Einkaufspreises, z. B. CHF oder EUR."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_rule__active
+msgid "Inactive entries are not sent to Claude."
+msgstr "Inaktive Einträge werden nicht an Claude gesendet."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_rule__lts_text
+msgid "Instructions"
+msgstr "Anweisungen"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_sale_order_line__lts_quote_ai_supplier_info
+msgid ""
+"Internal only, not printed on the quotation: supplier, source file and "
+"purchase price of a line drafted by Claude."
+msgstr "Nur intern, erscheint nicht auf dem Angebot: Lieferant, Quelldatei und Einkaufspreis einer von Claude entworfenen Zeile."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_sale_order_line__lts_quote_ai_cost
+msgid ""
+"Internal only: supplier net price per unit read by Claude, in the currency "
+"shown next to it."
+msgstr "Nur intern: von Claude gelesener Netto-Einkaufspreis pro Einheit, in der daneben angezeigten Währung."
+
+#. module: lts_quote_ai
+#: model:product.template,description_sale:lts_quote_ai.lts_demo_product_kress_kf36_product_template
+msgid "Isolierter Kofferaufbau, Innenlänge 3.60 m, Wandstärke 80 mm, ATP FRC"
+msgstr ""
+
+#. module: lts_quote_ai
+#: model:product.template,description_sale:lts_quote_ai.lts_demo_product_kress_kf42_product_template
+msgid "Isolierter Kofferaufbau, Innenlänge 4.20 m, Wandstärke 80 mm, ATP FRC"
+msgstr ""
+
+#. module: lts_quote_ai
+#: model:product.template,name:lts_quote_ai.lts_demo_product_kress_kf36_product_template
+msgid "Kress Kofferaufbau KF-36 isoliert, 3.6 m (DEMO)"
+msgstr ""
+
+#. module: lts_quote_ai
+#: model:product.template,name:lts_quote_ai.lts_demo_product_kress_kf42_product_template
+msgid "Kress Kofferaufbau KF-42 isoliert, 4.2 m (DEMO)"
+msgstr ""
+
+#. module: lts_quote_ai
+#: model:ir.module.module,shortdesc:base.module_lts_quote_ai
+msgid "LTS Quotations with Claude (AI)"
+msgstr "LTS Offerten mit Claude (KI)"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_rule__write_uid
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_source__write_uid
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Zuletzt aktualisiert von"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_rule__write_date
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_source__write_date
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__write_date
+msgid "Last Updated on"
+msgstr "Zuletzt aktualisiert am"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_source__lts_added_count
+msgid "Lines Added"
+msgstr "Neue Positionen"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_source__lts_updated_count
+msgid "Lines Updated"
+msgstr "Ergänzte Positionen"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_source__lts_review_count
+msgid "Lines from this document that need a manual check."
+msgstr "Positionen aus diesem Dokument, die manuell geprüft werden müssen."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__lts_mode
+msgid "Mode"
+msgstr "Modus"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_source__lts_added_count
+msgid "New lines proposed from this document."
+msgstr "Aus diesem Dokument vorgeschlagene neue Positionen."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid ""
+"No Anthropic API key is set. An administrator adds it under Settings > "
+"Technical > System Parameters with the key %s."
+msgstr "Es ist kein Anthropic-API-Schlüssel hinterlegt. Eine Administratorin oder ein Administrator trägt ihn unter Einstellungen > Technisch > Systemparameter mit dem Schlüssel %s ein."
+
+#. module: lts_quote_ai
+#. odoo-python
 #: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
 msgid "Notes from Claude:"
 msgstr "Hinweise von Claude:"
 
 #. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_rule__sequence
+msgid "Order of components and rules."
+msgstr "Reihenfolge der Komponenten und Regeln."
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
+msgid "Paste the conversation summary here, e.g. from your meeting assistant."
+msgstr "Gesprächszusammenfassung hier einfügen, z. B. aus dem Meeting-Assistenten."
+
+#. module: lts_quote_ai
+#. odoo-python
 #: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
-#, python-format
-msgid ""
-"Some supplier prices are in %(currencies)s, not in %(currency)s. They were "
-"not converted."
+msgid "Paste the conversation summary."
+msgstr "Bitte die Gesprächszusammenfassung einfügen."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_rule__lts_text
+msgid "Plain text for Claude. Components: what belongs to this component."
+msgstr "Klartext für Claude. Komponenten: was zu dieser Komponente gehört."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Position to complete"
+msgstr "Position zu ergänzen"
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
+msgid "Process Offers"
+msgstr "Offerten verarbeiten"
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_sale_order_view_form
+msgid "Processed"
+msgstr "Verarbeitet"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_sale_order_line__lts_quote_ai_cost_currency
+msgid "Purchase Currency"
+msgstr "Einkaufswährung"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_sale_order_line__lts_quote_ai_cost
+msgid "Purchase Price"
+msgstr "Einkaufspreis"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_source__lts_order_id
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__lts_order_id
+msgid "Quotation"
+msgstr "Offerte"
+
+#. module: lts_quote_ai
+#: model:ir.actions.act_window,name:lts_quote_ai.lts_quote_ai_wizard_action_conversation
+#: model:ir.ui.menu,name:lts_quote_ai.lts_quote_ai_menu_conversation
+msgid "Quotation from Conversation (AI)"
+msgstr "Offerte aus Gespräch (KI)"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_source__lts_order_id
+msgid "Quotation the document was processed for."
+msgstr "Offerte, für die das Dokument verarbeitet wurde."
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
+msgid "Quotation with Claude"
+msgstr "Offerte mit Claude"
+
+#. module: lts_quote_ai
+#: model:product.template,name:lts_quote_ai.lts_demo_product_shelving_product_template
+msgid "Regalsystem Aluminium, eine Seite (DEMO)"
 msgstr ""
-"Einige Lieferantenpreise sind in %(currencies)s statt in %(currency)s. Sie "
-"wurden nicht umgerechnet."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_sale_order_line__lts_quote_ai_review_note
+msgid "Review Note"
+msgstr "Prüfhinweis"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields.selection,name:lts_quote_ai.selection__lts_quote_ai_rule__lts_kind__rule
+msgid "Rule"
+msgstr "Regel"
+
+#. module: lts_quote_ai
+#: model:ir.model,name:lts_quote_ai.model_lts_quote_ai_rule
+msgid "Rule or example for AI quotation drafts"
+msgstr "Regel oder Beispiel für KI-Offertenentwürfe"
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_rule_view_search
+msgid "Rules"
+msgstr "Regeln"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_source__lts_checksum
+msgid ""
+"SHA-1 of the content. The same content is not processed twice for one "
+"quotation."
+msgstr "SHA-1 des Inhalts. Derselbe Inhalt wird für eine Offerte nicht zweimal verarbeitet."
+
+#. module: lts_quote_ai
+#: model:ir.model,name:lts_quote_ai.model_sale_order
+msgid "Sales Order"
+msgstr "Verkaufsauftrag"
+
+#. module: lts_quote_ai
+#: model:ir.model,name:lts_quote_ai.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Verkaufsauftragsposition"
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Sales price to complete."
+msgstr "Verkaufspreis ergänzen."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Select at least one supplier offer."
+msgstr "Wählen Sie mindestens eine Lieferantenofferte."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Select the customer."
+msgstr "Bitte den Kunden auswählen."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Select the quotation."
+msgstr "Bitte die Offerte auswählen."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_rule__sequence
+msgid "Sequence"
+msgstr "Reihenfolge"
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid ""
+"Some purchase prices are in %(currencies)s, not in %(currency)s. They were "
+"not converted."
+msgstr "Einige Einkaufspreise sind in %(currencies)s, nicht in %(currency)s. Sie wurden nicht umgerechnet."
 
 #. module: lts_quote_ai
 #: model:ir.model.fields,field_description:lts_quote_ai.field_sale_order_line__lts_quote_ai_supplier_info
@@ -235,10 +604,119 @@ msgid "Supplier / Cost"
 msgstr "Lieferant / Einkauf"
 
 #. module: lts_quote_ai
-#: model:ir.model.fields,help:lts_quote_ai.field_sale_order_line__lts_quote_ai_supplier_info
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_wizard__lts_attachment_ids
+msgid "Supplier Offers"
+msgstr "Lieferantenofferten"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields.selection,name:lts_quote_ai.selection__lts_quote_ai_source__lts_kind__offer
+msgid "Supplier offer"
+msgstr "Lieferantenofferte"
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "Supplier offers can only be added to quotations."
+msgstr "Lieferantenofferten können nur zu Offerten hinzugefügt werden."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "The Anthropic API key was rejected. Check the system parameter."
+msgstr "Der Anthropic-API-Schlüssel wurde abgelehnt. Prüfen Sie den Systemparameter."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "The Excel file cannot be read: %s"
+msgstr "Die Excel-Datei kann nicht gelesen werden: %s"
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
 msgid ""
-"Internal only, not printed on the quotation: supplier, source file and "
-"purchase price of a line drafted by Claude."
+"The Python package 'anthropic' is not installed (see requirements.txt)."
+msgstr "Das Python-Paket «anthropic» ist nicht installiert (siehe requirements.txt)."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "The documents are too long for one run. Select fewer files."
+msgstr "Die Dokumente sind für einen Durchlauf zu lang. Bitte weniger Dateien auswählen."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "The selected files are too large together (max. 25 MB)."
+msgstr "Die gewählten Dateien sind zusammen zu gross (max. 25 MB)."
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_wizard_view_form
+msgid ""
+"The texts and files are sent to Anthropic. Components and rules: Sales &gt; Configuration &gt;\n"
+"                    AI Quote Rules. One run takes about one minute."
 msgstr ""
-"Nur intern, erscheint nicht auf dem Angebot: Lieferant, Quelldatei und "
-"Einkaufspreis einer von Claude entworfenen Zeile."
+"Die Texte und Dateien werden an Anthropic gesendet. Komponenten und Regeln: Verkauf &gt; Konfiguration &gt;\n"
+"                    KI-Offertenregeln. Ein Durchlauf dauert etwa eine Minute."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid ""
+"These files cannot be read: %(files)s. Use PDF, Excel (.xlsx), CSV, text or "
+"images."
+msgstr "Diese Dateien können nicht gelesen werden: %(files)s. Verwenden Sie PDF, Excel (.xlsx), CSV, Text oder Bilder."
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid ""
+"These files were already processed for this quotation: %s. No lines were "
+"changed."
+msgstr "Diese Dateien wurden für diese Offerte bereits verarbeitet: %s. Es wurden keine Positionen geändert."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_rule__name
+msgid "Title"
+msgstr "Titel"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_source__lts_review_count
+#: model:ir.model.fields,field_description:lts_quote_ai.field_sale_order_line__lts_quote_ai_review
+msgid "To Review"
+msgstr "Zu prüfen"
+
+#. module: lts_quote_ai
+#. odoo-python
+#: code:addons/lts_quote_ai/wizard/lts_quote_ai_wizard.py:0
+msgid "To review:"
+msgstr "Zu prüfen:"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_rule__lts_kind
+#: model:ir.model.fields,field_description:lts_quote_ai.field_lts_quote_ai_source__lts_kind
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_rule_view_search
+msgid "Type"
+msgstr "Art"
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_source__lts_kind
+msgid "What the document was."
+msgstr "Art des Dokuments."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_sale_order_line__lts_quote_ai_review_note
+msgid "Why this line needs a manual check."
+msgstr "Warum diese Position manuell geprüft werden muss."
+
+#. module: lts_quote_ai
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_quote_ai_rule_view_form
+msgid "Write the instruction for Claude in plain language."
+msgstr "Anweisung für Claude in einfacher Sprache schreiben."
+
+#. module: lts_quote_ai
+#: model:ir.model.fields,help:lts_quote_ai.field_lts_quote_ai_wizard__lts_conversation
+msgid ""
+"Written summary of the customer conversation, e.g. pasted from a meeting "
+"assistant."
+msgstr "Schriftliche Zusammenfassung des Kundengesprächs, z. B. aus einem Meeting-Assistenten eingefügt."

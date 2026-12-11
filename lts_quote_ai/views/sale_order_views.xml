@@ -7,16 +7,48 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header/button[@id='action_confirm']" position="after">
-                <button name="action_lts_quote_ai_open_wizard" type="object" string="Quote from Offers (AI)"
+                <button name="action_lts_quote_ai_open_wizard" type="object" string="Add Supplier Offers (AI)"
                         groups="sales_team.group_sale_salesman" invisible="state not in ('draft', 'sent')"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list" position="attributes">
+                <attribute name="decoration-warning">lts_quote_ai_review</attribute>
             </xpath>
             <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']" position="after">
                 <field name="lts_quote_ai_supplier_info" optional="show" readonly="1"/>
+                <field name="lts_quote_ai_cost" optional="show" readonly="1" invisible="not lts_quote_ai_cost"/>
+                <field name="lts_quote_ai_cost_currency" optional="show" readonly="1" string="Cur."/>
+                <field name="lts_quote_ai_review" optional="show" widget="boolean_toggle"/>
+                <field name="lts_quote_ai_review_note" optional="show"/>
             </xpath>
             <xpath expr="//field[@name='order_line']/form//field[@name='name']" position="after">
                 <field name="lts_quote_ai_supplier_info" invisible="not lts_quote_ai_supplier_info" readonly="1"/>
+                <field name="lts_quote_ai_cost" invisible="not lts_quote_ai_cost" readonly="1"/>
+                <field name="lts_quote_ai_cost_currency" invisible="not lts_quote_ai_cost" readonly="1"/>
+                <field name="lts_quote_ai_review"/>
+                <field name="lts_quote_ai_review_note" invisible="not lts_quote_ai_review"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='other_information']" position="after">
+                <page string="AI Sources" name="lts_quote_ai_sources" invisible="not lts_quote_ai_source_ids">
+                    <field name="lts_quote_ai_source_ids" readonly="1">
+                        <list>
+                            <field name="create_date" string="Processed"/>
+                            <field name="name"/>
+                            <field name="lts_kind"/>
+                            <field name="lts_updated_count"/>
+                            <field name="lts_added_count"/>
+                            <field name="lts_review_count"/>
+                        </list>
+                    </field>
+                </page>
             </xpath>
         </field>
     </record>
+
+    <menuitem id="lts_quote_ai_menu_conversation"
+              name="Quotation from Conversation (AI)"
+              parent="sale.sale_order_menu"
+              action="lts_quote_ai_wizard_action_conversation"
+              groups="sales_team.group_sale_salesman"
+              sequence="15"/>
 
 </odoo>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="lts_quote_ai_rule_view_list" model="ir.ui.view">
+        <field name="name">lts.quote.ai.rule.view.list</field>
+        <field name="model">lts.quote.ai.rule</field>
+        <field name="arch" type="xml">
+            <list string="AI Quote Rules">
+                <field name="sequence" widget="handle"/>
+                <field name="lts_kind"/>
+                <field name="name"/>
+                <field name="lts_text"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="lts_quote_ai_rule_view_form" model="ir.ui.view">
+        <field name="name">lts.quote.ai.rule.view.form</field>
+        <field name="model">lts.quote.ai.rule</field>
+        <field name="arch" type="xml">
+            <form string="AI Quote Rule">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <field name="lts_kind" widget="radio" options="{'horizontal': true}"/>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                    <field name="lts_text" placeholder="Write the instruction for Claude in plain language."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="lts_quote_ai_rule_view_search" model="ir.ui.view">
+        <field name="name">lts.quote.ai.rule.view.search</field>
+        <field name="model">lts.quote.ai.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="lts_text"/>
+                <filter name="components" string="Components" domain="[('lts_kind', '=', 'component')]"/>
+                <filter name="rules" string="Rules" domain="[('lts_kind', '=', 'rule')]"/>
+                <filter name="examples" string="Examples" domain="[('lts_kind', '=', 'example')]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'lts_kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="lts_quote_ai_rule_action" model="ir.actions.act_window">
+        <field name="name">AI Quote Rules</field>
+        <field name="res_model">lts.quote.ai.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_kind': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add components, rules and examples for Claude</p>
+            <p>Claude follows these entries when it drafts quotations from conversations and supplier offers.</p>
+        </field>
+    </record>
+
+    <menuitem id="lts_quote_ai_rule_menu"
+              name="AI Quote Rules"
+              parent="sale.menu_sale_config"
+              action="lts_quote_ai_rule_action"
+              sequence="40"/>
+
+</odoo>

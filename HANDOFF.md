@@ -397,3 +397,39 @@ Details in `PILOT.md`.
   Zeilenformular, nicht auf dem Angebot für den Kunden. Claude soll in Beschreibungen keine Lieferanten, Einkaufspreise,
   Rabatte, Offertnummern oder Dateinamen nennen. Lokal in Odoo 20 aktualisiert, 9 Tests bestanden. In Staging muss
   das Modul aktualisiert werden (neue Spalte); S00001 behält die alten Beschreibungen, bis man den Lauf wiederholt.
+- Zweiter Lauf auf Staging mit 20.0.1.1.0 (S00001 vorher geleert): gleiche 18 Positionen und Preise
+  (Total 88'309.39, CHF und EUR gemischt), Beschreibungen ohne Lieferant, Einkaufspreis oder Rabatt; diese Angaben stehen
+  nur in «Supplier / Cost». 25 Sekunden.
+
+### Cooling-Vans-POC erweitert: Offerte aus Gespräch, ergänzt mit Lieferantenofferten – 2026-12-11 (lts_quote_ai 20.0.1.2.0)
+
+- Ergebnis: Der Ablauf hat jetzt zwei Schritte am selben Entwurf.
+  1. **Verkauf > Aufträge > «Offerte aus Gespräch (KI)»**: Kunde wählen, Gesprächszusammenfassung (z. B. Jamie AI)
+     einfügen. Claude erstellt einen Offertenentwurf, gegliedert nach Komponenten (Fahrzeug / Chassis, Kofferaufbau,
+     Hebebühne, Innenausbau, Zubehör). Eindeutig passende Odoo-Produkte werden mit ihrem Namen und Verkaufspreis
+     übernommen; offene Angaben und fehlende Preise sind als «Zu prüfen» markiert.
+  2. Am Entwurf **«Lieferantenofferten hinzufügen (KI)»**: angehängte, noch nicht verarbeitete Dateien sind
+     vorausgewählt. Claude ergänzt bestehende Positionen (Einkaufspreis, Lieferant, technische Angaben) und schlägt
+     fehlende Positionen im passenden Abschnitt vor. Unklares wird gelb markiert mit Prüfhinweis. Jede verarbeitete
+     Datei wird mit ihrer Prüfsumme im Reiter «KI-Quellen» gespeichert; dieselbe Datei (auch unter anderem Namen)
+     wird nicht nochmals verarbeitet. Die Offerte bleibt Entwurf.
+- Fachregeln: keine fixen Aufschläge im Code. Positionen ohne Produkt erhalten den Einkaufspreis (intern) und keinen
+  Verkaufspreis; dieser bleibt zur Ergänzung offen. Mit Produkt gilt dessen Verkaufspreis.
+- Pflege ohne Code: **Verkauf > Konfiguration > KI-Offertenregeln** (`lts.quote.ai.rule`): Komponenten (Reihenfolge =
+  Abschnitte), Regeln und Beispiele für Lieferantenformate oder Sonderfälle. Aktive Einträge gehen in jede Anfrage an
+  Claude. Startwerte (Deutsch) in `data/lts_quote_ai_rule_data.xml`, `noupdate`: Änderungen von Cooling Vans bleiben
+  beim Modul-Update erhalten. Lesen: Verkauf; Ändern: Verkaufsleitung.
+- Entfernt: Aufschlag in Prozent und Gliederung nach Lieferant aus 20.0.1.x; die alten Demo-PDFs (Isobox, Frigotec).
+  Neue Demo (fiktiv, «DEMO»): Kunde «DEMO Frischedienst AG», Produkte Kress KF-42/KF-36, Hebebühne 750 kg,
+  Regalsystem; Dateien `demo_gespraech_frischedienst.txt`, `demo_garage_nord_angebot_A-7741.xlsx` (Chassis),
+  `demo_kofferbau_angebot_K-2291.pdf` (Kress-Offerte mit Seitentür, Rabatt und nicht eingerechneter Option).
+- Datenbanklast: zwei neue kleine Tabellen (Regeln, Quellen) und fünf Felder auf `sale.order.line`. Eine Anfrage pro
+  Klick; Katalog an Claude auf 300 verkaufbare Produkte begrenzt.
+- Geprüft: lokal in Odoo 20.0 neu installiert (mit Demo und Deutsch) und auf der Test-DB aktualisiert; 12 Tests
+  bestanden (Claude simuliert): Entwurf mit Abschnitten in Komponenten-Reihenfolge, Produkt mit Odoo-Preis, Ergänzen
+  und Hinzufügen, Prüfmarkierungen, Duplikatschutz (gleiche Datei, umbenannte Kopie, gemischte Auswahl), Regeln im
+  Prompt, Excel-/PDF-Blöcke, Rechte als Verkäufer. **Nicht geprüft:** echter Claude-Lauf mit der neuen Version,
+  Odoo.sh-Build, Darstellung im Browser.
+- Offen: auf Staging deployen, Modul aktualisieren, Demo-Szenario mit echtem Claude durchspielen (Produkte und Kunde
+  dort anlegen, Staging hat keine Demo-Daten). Preisregeln pro Komponente klärt Cooling Vans; sie können als Regel
+  erfasst werden. Abschnittsname «Unassigned» ist englisch fest im Code.

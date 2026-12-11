@@ -1,2 +1,6 @@
 id,name,model_id,group_id/id,operation,domain
 lts_access_quote_ai_wizard,lts.quote.ai.wizard.salesman,lts.quote.ai.wizard,sales_team.group_sale_salesman,crud,
+lts_access_quote_ai_rule_user,lts.quote.ai.rule.salesman,lts.quote.ai.rule,sales_team.group_sale_salesman,r,
+lts_access_quote_ai_rule_manager,lts.quote.ai.rule.manager,lts.quote.ai.rule,sales_team.group_sale_manager,crud,
+lts_access_quote_ai_source_user,lts.quote.ai.source.salesman,lts.quote.ai.source,sales_team.group_sale_salesman,cr,
+lts_access_quote_ai_source_manager,lts.quote.ai.source.manager,lts.quote.ai.source,sales_team.group_sale_manager,crud,

@@ -4,7 +4,7 @@
     'summary': 'Draft quotations from conversation summaries and complete them with supplier offers, with Claude',
     'author': 'latus GmbH',
     'website': 'https://www.latus.ch',
-    'version': '20.0.1.3.0',
+    'version': '20.0.1.3.1',
     'category': 'Sales/Sales',
     'depends': ['sale_management'],
     'external_dependencies': {'python': ['anthropic', 'openpyxl']},

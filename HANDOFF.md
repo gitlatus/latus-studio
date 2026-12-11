@@ -446,3 +446,9 @@ Details in `PILOT.md`.
   was noch offen ist). Neue Startregel «Offene Kundenentscheide» (`forcecreate="0"`: nur bei Neuinstallation; auf
   Staging direkt als Regel ID 11 eingetragen, damit beim Update keine doppelte entsteht). Spalte «Beschreibung» der
   Angebotszeilen mindestens 450 px breit (`width="[450]"`), auf Wunsch von André. Neuer Test für den Prüfhinweis.
+- Demo auf Staging mit 20.0.1.3.0 wiederholt (neue Offerte S00007, S00006 bleibt zum Vergleich): Seitentür schon aus
+  dem Gespräch als Position mit «Kunde hat noch nicht entschieden», nach der Kress-Offerte mit Einkauf 1'290 weiterhin
+  zu prüfen. Prüfhinweise werden ersetzt (Chassis-Hinweis aktuell, KF-42 nach Bestätigung durch Kress nicht mehr
+  markiert). Preise wie im ersten Lauf korrekt. Erneuter Import beider Dateien plus umbenannter Kopie abgelehnt,
+  9 Positionen. Fehlender Punkt zwischen Prüfhinweisen behoben in 20.0.1.3.1 (13 Tests lokal bestanden).
+  Claude ordnet «Vorbereitung Hebebühne» je nach Lauf Kofferaufbau oder Hebebühne zu (bei Bedarf als Regel festlegen).

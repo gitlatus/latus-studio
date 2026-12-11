@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Starting set for the Cooling Vans demo. Sales managers maintain these entries in Odoo;
+         noupdate keeps their changes when the module is updated. -->
+
+    <record id="lts_quote_ai_component_chassis" model="lts.quote.ai.rule">
+        <field name="lts_kind">component</field>
+        <field name="sequence">10</field>
+        <field name="name">Fahrzeug / Chassis</field>
+        <field name="lts_text">Basisfahrzeug bzw. Fahrgestell mit den werkseitigen Optionen.</field>
+    </record>
+    <record id="lts_quote_ai_component_body" model="lts.quote.ai.rule">
+        <field name="lts_kind">component</field>
+        <field name="sequence">20</field>
+        <field name="name">Kofferaufbau</field>
+        <field name="lts_text">Isolierter Koffer- bzw. Kühlaufbau mit Türen und Optionen des Aufbaus.</field>
+    </record>
+    <record id="lts_quote_ai_component_lift" model="lts.quote.ai.rule">
+        <field name="lts_kind">component</field>
+        <field name="sequence">30</field>
+        <field name="name">Hebebühne</field>
+        <field name="lts_text">Hebebühne bzw. Ladebordwand.</field>
+    </record>
+    <record id="lts_quote_ai_component_interior" model="lts.quote.ai.rule">
+        <field name="lts_kind">component</field>
+        <field name="sequence">40</field>
+        <field name="name">Innenausbau</field>
+        <field name="lts_text">Regale, Trennwände, Bodenbelag, Zurrschienen und Beleuchtung im Laderaum.</field>
+    </record>
+    <record id="lts_quote_ai_component_accessories" model="lts.quote.ai.rule">
+        <field name="lts_kind">component</field>
+        <field name="sequence">50</field>
+        <field name="name">Zubehör</field>
+        <field name="lts_text">Weiteres Zubehör sowie Überführung, Zulassung und Transport.</field>
+    </record>
+
+    <record id="lts_quote_ai_rule_chassis" model="lts.quote.ai.rule">
+        <field name="lts_kind">rule</field>
+        <field name="sequence">10</field>
+        <field name="name">Chassis zusammenfassen</field>
+        <field name="lts_text">Fasse das Fahrzeug aus der Chassis-Offerte in EINER Position der Komponente
+«Fahrzeug / Chassis» zusammen: erste Zeile Marke/Modell, darunter die relevanten Fahrzeugdaten (Motor,
+Getriebe, Aufbaulänge bzw. Radstand, Gewicht) und die Optionen als Liste. Einkaufspreis = Fahrzeug plus
+Optionen nach Rabatten, ohne MWST. Überführung und Zulassung sind eine eigene Position unter «Zubehör».</field>
+    </record>
+    <record id="lts_quote_ai_rule_kress" model="lts.quote.ai.rule">
+        <field name="lts_kind">rule</field>
+        <field name="sequence">20</field>
+        <field name="name">Kress-Kofferaufbau</field>
+        <field name="lts_text">Passt ein Odoo-Produkt eindeutig zum angebotenen Kress-Kofferaufbau (Typ und
+Länge), verwende dieses Produkt. Bezeichnung und Verkaufspreis kommen dann aus Odoo; in description nur,
+was davon abweicht. Optionen der Kress-Offerte ohne eigenes Produkt sind eigene Positionen.</field>
+    </record>
+    <record id="lts_quote_ai_rule_no_product" model="lts.quote.ai.rule">
+        <field name="lts_kind">rule</field>
+        <field name="sequence">30</field>
+        <field name="name">Kein passendes Produkt</field>
+        <field name="lts_text">Gibt es kein eindeutig passendes Produkt, schlage eine diverse Position ohne
+Produkt mit dem Einkaufspreis vor. Den Verkaufspreis lässt du offen (sales_price 0).</field>
+    </record>
+    <record id="lts_quote_ai_rule_markup" model="lts.quote.ai.rule">
+        <field name="lts_kind">rule</field>
+        <field name="sequence">40</field>
+        <field name="name">Preisaufschläge</field>
+        <field name="lts_text">Für die Komponenten sind noch keine Preisaufschläge festgelegt. Setze sales_price
+immer 0, solange hier keine Regel einen Aufschlag für die Komponente nennt.</field>
+    </record>
+    <record id="lts_quote_ai_rule_review" model="lts.quote.ai.rule">
+        <field name="lts_kind">rule</field>
+        <field name="sequence">50</field>
+        <field name="name">Unklare Angaben</field>
+        <field name="lts_text">Bei unklarer Zuordnung, Variante, Menge oder Preis: Position übernehmen, aber
+needs_review setzen und kurz begründen. Optionen, die nicht im Total der Offerte sind, nicht als Position
+übernehmen, sondern in notes erwähnen.</field>
+    </record>
+
+</odoo>

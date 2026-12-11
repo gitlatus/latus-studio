@@ -1,41 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- DEMO data: fictional customer and suppliers, generated for the latus sandbox. -->
-    <!-- NOTE: Odoo 20 has no "datas" field on ir.attachment anymore; files load into "raw". -->
+    <!-- DEMO data: fictional customer and standard products for the Cooling Vans demo (latus sandbox).
+         The demo documents are in lts_quote_ai/demo/files: paste the conversation summary into
+         "Quotation from Conversation (AI)", then attach the two offers to the draft. -->
 
     <record id="lts_demo_partner" model="res.partner">
-        <field name="name">DEMO Kühlfahrzeuge AG (fictional)</field>
+        <field name="name">DEMO Frischedienst AG (fictional)</field>
         <field name="is_company" eval="True"/>
         <field name="city">Musterdorf</field>
     </record>
 
-    <record id="lts_demo_sale_order" model="sale.order">
-        <field name="partner_id" ref="lts_demo_partner"/>
-        <field name="client_order_ref">DEMO refrigerated van, long wheelbase</field>
+    <record id="lts_demo_product_kress_kf42" model="product.product">
+        <field name="name">Kress Kofferaufbau KF-42 isoliert, 4.2 m (DEMO)</field>
+        <field name="default_code">KR-KF42</field>
+        <field name="type">consu</field>
+        <field name="list_price">24900</field>
+        <field name="description_sale">Isolierter Kofferaufbau, Innenlänge 4.20 m, Wandstärke 80 mm, ATP FRC</field>
     </record>
 
-    <record id="lts_demo_attachment_isobox" model="ir.attachment">
-        <field name="name">demo_isobox_offerte_2026-118.pdf</field>
-        <field name="raw" type="bytes" file="lts_quote_ai/demo/files/demo_isobox_offerte_2026-118.pdf"/>
-        <field name="mimetype">application/pdf</field>
-        <field name="res_model">sale.order</field>
-        <field name="res_id" eval="ref('lts_demo_sale_order')"/>
+    <record id="lts_demo_product_kress_kf36" model="product.product">
+        <field name="name">Kress Kofferaufbau KF-36 isoliert, 3.6 m (DEMO)</field>
+        <field name="default_code">KR-KF36</field>
+        <field name="type">consu</field>
+        <field name="list_price">21500</field>
+        <field name="description_sale">Isolierter Kofferaufbau, Innenlänge 3.60 m, Wandstärke 80 mm, ATP FRC</field>
     </record>
 
-    <record id="lts_demo_attachment_frigotec" model="ir.attachment">
-        <field name="name">demo_frigotec_quotation_Q-55731.pdf</field>
-        <field name="raw" type="bytes" file="lts_quote_ai/demo/files/demo_frigotec_quotation_Q-55731.pdf"/>
-        <field name="mimetype">application/pdf</field>
-        <field name="res_model">sale.order</field>
-        <field name="res_id" eval="ref('lts_demo_sale_order')"/>
+    <record id="lts_demo_product_lift" model="product.product">
+        <field name="name">Hebebühne 750 kg, Aluminium (DEMO)</field>
+        <field name="default_code">HB-750</field>
+        <field name="type">consu</field>
+        <field name="list_price">6480</field>
     </record>
 
-    <record id="lts_demo_attachment_garage" model="ir.attachment">
-        <field name="name">demo_garage_nord_angebot_A-7741.xlsx</field>
-        <field name="raw" type="bytes" file="lts_quote_ai/demo/files/demo_garage_nord_angebot_A-7741.xlsx"/>
-        <field name="mimetype">application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</field>
-        <field name="res_model">sale.order</field>
-        <field name="res_id" eval="ref('lts_demo_sale_order')"/>
+    <record id="lts_demo_product_shelving" model="product.product">
+        <field name="name">Regalsystem Aluminium, eine Seite (DEMO)</field>
+        <field name="default_code">IA-REG</field>
+        <field name="type">consu</field>
+        <field name="list_price">1850</field>
     </record>
 
 </odoo>

@@ -720,3 +720,29 @@ msgid ""
 "Written summary of the customer conversation, e.g. pasted from a meeting "
 "assistant."
 msgstr "Schriftliche Zusammenfassung des Kundengesprächs, z. B. aus einem Meeting-Assistenten eingefügt."
+
+#. module: lts_quote_ai
+#. odoo-javascript
+#: code:addons/lts_quote_ai/static/src/js/fields/lts_review_icon_field.js:0
+#: model_terms:ir.ui.view,arch_db:lts_quote_ai.lts_sale_order_view_form
+msgid "Review"
+msgstr "Prüfen"
+
+#. module: lts_quote_ai
+#. odoo-javascript
+#: code:addons/lts_quote_ai/static/src/js/fields/lts_review_icon_field.js:0
+#: code:addons/lts_quote_ai/static/src/xml/fields/lts_review_icon_field.xml:0
+msgid "To review"
+msgstr "Zu prüfen"
+
+#. module: lts_quote_ai
+#. odoo-javascript
+#: code:addons/lts_quote_ai/static/src/xml/fields/lts_review_icon_field.xml:0
+msgid "No review note."
+msgstr "Kein Prüfhinweis."
+
+#. module: lts_quote_ai
+#. odoo-javascript
+#: code:addons/lts_quote_ai/static/src/xml/fields/lts_review_icon_field.xml:0
+msgid "Mark as Checked"
+msgstr "Als geprüft markieren"

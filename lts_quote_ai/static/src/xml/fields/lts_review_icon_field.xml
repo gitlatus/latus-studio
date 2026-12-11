@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="lts_quote_ai.ReviewIconField">
+        <button t-if="this.toReview" type="button"
+                class="btn btn-link p-0 border-0 text-decoration-none o_lts_review_icon"
+                t-att-title="this.title"
+                t-on-click.stop="this.onClick">
+            <i class="oi oi-fw text-warning" data-icon="warning"/>
+        </button>
+    </t>
+
+    <t t-name="lts_quote_ai.ReviewPopover">
+        <div class="o_lts_review_popover p-3" style="min-width: 280px; max-width: 480px;">
+            <div class="fw-bold mb-2">To review</div>
+            <p t-if="this.props.note" class="o_lts_review_note mb-0" t-out="this.props.note"/>
+            <p t-else="" class="text-muted mb-0">No review note.</p>
+            <button t-if="!this.props.readonly" type="button" class="btn btn-sm btn-secondary mt-3 o_lts_review_checked"
+                    t-on-click="this.onClickChecked">
+                Mark as Checked
+            </button>
+        </div>
+    </t>
+
+</templates>

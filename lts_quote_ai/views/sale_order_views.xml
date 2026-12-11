@@ -22,8 +22,8 @@
                 <field name="lts_quote_ai_supplier_info" optional="show" readonly="1"/>
                 <field name="lts_quote_ai_cost" optional="show" readonly="1" invisible="not lts_quote_ai_cost"/>
                 <field name="lts_quote_ai_cost_currency" optional="show" readonly="1" string="Cur."/>
-                <field name="lts_quote_ai_review" optional="show" widget="boolean_toggle"/>
-                <field name="lts_quote_ai_review_note" optional="show"/>
+                <!-- an icon on the lines to review: click it for the note (as lts_check_state of Primus) -->
+                <field name="lts_quote_ai_review" widget="lts_review_icon" string="Review" optional="show"/>
             </xpath>
             <xpath expr="//field[@name='order_line']/form//field[@name='name']" position="after">
                 <field name="lts_quote_ai_supplier_info" invisible="not lts_quote_ai_supplier_info" readonly="1"/>

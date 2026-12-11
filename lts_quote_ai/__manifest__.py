@@ -4,7 +4,7 @@
     'summary': 'Draft quotation lines from supplier offers (PDF, Excel, images) with Claude',
     'author': 'latus GmbH',
     'website': 'https://www.latus.ch',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'category': 'Sales/Sales',
     'depends': ['sale_management'],
     'external_dependencies': {'python': ['anthropic', 'openpyxl']},

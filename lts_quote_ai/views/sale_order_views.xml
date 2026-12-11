@@ -10,6 +10,12 @@
                 <button name="action_lts_quote_ai_open_wizard" type="object" string="Quote from Offers (AI)"
                         groups="sales_team.group_sale_salesman" invisible="state not in ('draft', 'sent')"/>
             </xpath>
+            <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']" position="after">
+                <field name="lts_quote_ai_supplier_info" optional="show" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//field[@name='name']" position="after">
+                <field name="lts_quote_ai_supplier_info" invisible="not lts_quote_ai_supplier_info" readonly="1"/>
+            </xpath>
         </field>
     </record>
 

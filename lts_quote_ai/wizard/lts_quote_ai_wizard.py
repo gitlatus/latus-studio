@@ -49,7 +49,8 @@ Rules:
 - Skip subtotals, totals and VAT lines. Keep freight, packaging or installation as their own lines.
 - currency is the ISO code of the supplier's price (e.g. CHF, EUR).
 - source names the file and the page or sheet, e.g. "offer.pdf, p. 2".
-- Write descriptions in the language of the offer, short and clear for the end customer.
+- Write descriptions in the language of the offer, short and clear for the end customer. The end customer
+  sees them: never mention supplier names, purchase prices, discounts, offer numbers or file names there.
 - Use notes for anything the salesperson must check: assumptions, unreadable values, alternatives,
   validity dates, different currencies. Leave notes empty if there is nothing to check."""
 
@@ -311,7 +312,8 @@ class LtsQuoteAiWizard(models.TransientModel):
         return {
             'order_id': self.lts_order_id.id,
             'sequence': sequence,
-            'name': '%s\n[%s]' % ((item.get('description') or '').strip(), cost_info.strip()),
+            'name': (item.get('description') or '').strip(),
+            'lts_quote_ai_supplier_info': cost_info.strip(),
             'product_uom_qty': float(item.get('quantity') or 0.0),
             'product_uom_id': uom_unit.id,
             'price_unit': self.lts_order_id.currency_id.round(unit_cost * factor),

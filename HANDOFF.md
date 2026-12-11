@@ -378,3 +378,22 @@ Details in `PILOT.md`.
 - Offen: Icon `static/description/icon.png` fehlt (wie bei `lts_studio`). Für Cooling Vans (Odoo 18) anpassen:
   `get_param` statt `get_str`, keine Unterabschnitte im Standard, `datas` statt `raw` in Demo-Daten. Datenschutz:
   Offerten gehen an Anthropic; vor echtem Einsatz mit Kunde klären (DPA).
+
+### Live-Test auf Staging – 2026-12-11 (Claude-Sitzung über die Odoo-MCP-Schnittstelle)
+
+- Modul von André in Staging installiert (die MCP-Schnittstelle kann keine Module installieren: «Pending savepoints
+  not released»). API-Schlüssel aus dem Latus-Konto der Anthropic Console als Systemparameter eingetragen.
+- Testdaten in Staging, als DEMO markiert: Kontakt «DEMO Kühlfahrzeuge AG (fictional)» (ID 17), Angebot S00001 mit den
+  drei Demo-Offerten. Firmenwährung in Staging ist USD.
+- Lauf mit 15 % Aufschlag: 24 Sekunden, 18 Positionen in 4 Abschnitten und 7 Unterabschnitten, nichts in «Unassigned».
+  Alle Einkaufspreise nachgerechnet und korrekt: Rabatte von Isobox (8 % nur Koffer), Garage Nord (4 % nur Fahrzeug)
+  und Frigotec (5 % auf alle Zeilen verteilt, Summe EUR 9'409.75) richtig angewendet; Zwischentotal, MWST und Total
+  übersprungen; Frigotec-Option nicht als Zeile, aber im Chatter erwähnt; Chatter nennt Währungen, Gültigkeit,
+  Lieferfristen und fehlende Fracht.
+- Gefunden: Lieferant, Datei und Einkaufspreis stehen in der Zeilenbeschreibung und damit auf dem Angebot für den
+  Kunden; Claude schreibt teils Lieferantenrabatte in die Beschreibung. Vor einer Demo mit Kunden beheben.
+- Behoben in `lts_quote_ai` 20.0.1.1.0: Lieferant, Quelle und Einkaufspreis stehen jetzt im internen Feld
+  `lts_quote_ai_supplier_info` («Supplier / Cost») der Angebotszeile, sichtbar in der Zeilenliste (optional) und im
+  Zeilenformular, nicht auf dem Angebot für den Kunden. Claude soll in Beschreibungen keine Lieferanten, Einkaufspreise,
+  Rabatte, Offertnummern oder Dateinamen nennen. Lokal in Odoo 20 aktualisiert, 9 Tests bestanden. In Staging muss
+  das Modul aktualisiert werden (neue Spalte); S00001 behält die alten Beschreibungen, bis man den Lauf wiederholt.
